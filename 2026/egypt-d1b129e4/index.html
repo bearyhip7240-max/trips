@@ -184,7 +184,7 @@ ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
       <li data-id="d19-07"><div class="t num">22:30</div><div><div class="what">공항 도착 → 출국 심사·보안 검색</div><div class="meta"><span>MU223 01:00 출발</span></div><div class="note">인천에서 카이로행 탑승권을 받았으면 바로 출국 심사로, 못 받았으면 동방항공 카운터에서 먼저 체크인합니다.</div></div></li>
       <li data-id="d19-08"><div class="t num">01:00</div><div><div class="what">상하이 → 카이로 (MU223)</div><div class="meta"><span>12/20 07:30 카이로 도착</span><span>12시간 30분</span></div></div></li>
     </ol>
-    <p class="note">💴 상하이 외출 예상 3인 약 700위안 (약 13만 3천 원, 이집트 경비와 별도 계산). 시간이 빠듯하면 외출을 줄이고 공항에서 기다리세요.</p>
+    <p class="note">💴 상하이 외출 예상 3인 약 700위안 (약 13만 3천 원, 예비금 20만 원에서 씀). 시간이 빠듯하면 외출을 줄이고 공항에서 기다리세요.</p>
   </article>
 
   <article class="day" id="d20" data-date="2026-12-20">
@@ -434,7 +434,7 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
     <div class="tile cash"><div class="k">달러 현금 · 남은 돈</div><div class="v" id="tvCash">330달러</div><div class="w" id="twCash">필수 67.94 · 생활비 262.06</div><ul class="req" id="rqCash"></ul></div>
     <div class="tile card2"><div class="k">카드 (도착비자) · 낼 돈</div><div class="v" id="tvCard">108달러</div><div class="w" id="twCard">330달러와 별도</div><ul class="req" id="rqCard"></ul></div>
     <div class="tile egp"><div class="k">트래블월렛 파운드 · 남은 돈</div><div class="v" id="tvEgp">11,315파운드</div><div class="w" id="twEgp">필수 2,958 · 생활비 8,357</div><ul class="req" id="rqEgp"></ul></div>
-    <div class="tile res"><div class="k">예비금 (카드) · 남은 돈</div><div class="v" id="tvRes">200,000원</div><div class="w" id="twRes">안 쓰면 그대로</div></div>
+    <div class="tile res"><div class="k">예비금 (카드) · 남은 돈</div><div class="v" id="tvRes">200,000원</div><div class="w" id="twRes">상하이 외출비 포함</div></div>
   </div>
   <div class="card num" id="ledger">
     <h3>📅 언제·어디서 쓴 돈</h3>
@@ -462,6 +462,7 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
     <div class="split"><span>남은 결제 + 생활비</span><span class="r">915,653원</span></div>
     <div class="tot"><span>합계 (예비금 제외)</span><span>4,500,000원</span></div>
     <div class="tot" style="color:var(--muted);font-weight:600"><span>예비금 포함</span><span>4,700,000원</span></div>
+    <p class="note" style="margin:2px 0 0">예비금 20만 원에는 12/19 상하이 경유 외출비(약 13만 3천 원)가 포함됩니다.</p>
     <div class="who">
       <div class="whoh">누가 얼마 냈나요</div>
       <div class="whor"><span>나</span><span class="bar"><i style="width:42.55%"></i></span><span class="r">2,000,000원<small>42.6%</small></span></div>
@@ -707,7 +708,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     document.getElementById('twCard').textContent=v?'도착비자 냄 ✓':'330달러와 별도';
     var sw=spent('원');
     document.getElementById('tvRes').textContent=(200000-sw).toLocaleString('ko-KR')+'원';
-    document.getElementById('twRes').textContent=sw?'예비금에서 '+sw.toLocaleString('ko-KR')+'원 씀':'안 쓰면 그대로';
+    document.getElementById('twRes').textContent=sw?'예비금에서 '+sw.toLocaleString('ko-KR')+'원 씀 · 상하이 외출비 포함':'상하이 외출비 포함';
     Object.keys(REQ).forEach(function(id){var ul=document.getElementById('rq'+id);ul.textContent='';
       REQ[id].forEach(function(r){var li=document.createElement('li');li.textContent=r[1]+' '+(id==='Egp'?f0(pAmt(r[0])):f2(pAmt(r[0])).replace(/\.00$/,''));if(p(r[0]))li.className='done';ul.appendChild(li)})});
     document.querySelectorAll('.chk input[data-k]').forEach(function(c){var k=c.dataset.k;if(!PDEF[k])return;var a=c.closest('.chk').querySelector('.amt .av');if(a)a.textContent=PDEF[k][1]==='달러'?f2(pAmt(k))+'달러':pFmt(k)});
