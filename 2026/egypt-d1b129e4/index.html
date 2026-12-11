@@ -25,9 +25,11 @@ a{color:var(--lapis)}:focus-visible{outline:2px solid var(--gold);outline-offset
 <body>
 
 <style>
-.top{background:var(--lapis);color:#fff;padding:22px 0 20px}
-:root[data-theme="dark"] .top{background:#18294a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:#18294a}}
+.top{background:linear-gradient(180deg,rgba(20,40,80,.72),rgba(20,40,80,.55) 45%,rgba(20,40,80,.82)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Giza-pyramids-panorama.jpg?width=1600') center 60%/cover no-repeat,var(--lapis);color:#fff;padding:22px 0 20px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .top{background:linear-gradient(180deg,rgba(12,22,44,.82),rgba(12,22,44,.68) 45%,rgba(12,22,44,.9)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Giza-pyramids-panorama.jpg?width=1600') center 60%/cover no-repeat,#18294a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:linear-gradient(180deg,rgba(12,22,44,.82),rgba(12,22,44,.68) 45%,rgba(12,22,44,.9)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Giza-pyramids-panorama.jpg?width=1600') center 60%/cover no-repeat,#18294a}}
+.top .photo-cr{position:absolute;right:8px;bottom:4px;font-size:10px;opacity:.6;color:#fff;text-decoration:none;text-shadow:none}
+.top{position:relative}
 .top h1{font-size:27px;color:#fff}
 .top .sub{opacity:.88;font-size:14px;margin-top:4px}
 .route{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:13px}
@@ -45,6 +47,7 @@ a{color:var(--lapis)}:focus-visible{outline:2px solid var(--gold);outline-offset
 .today a{color:#fff;font-weight:600}
 </style>
 <header class="top">
+  <a class="photo-cr" href="https://commons.wikimedia.org/wiki/File:Giza-pyramids-panorama.jpg" target="_blank" rel="noopener">사진: Wikimedia Commons</a>
   <div class="wrap">
     <h1>이집트 가족 여행</h1>
     <div class="sub num">2026.12.19(토) – 12.27(일) · 3인 · 중국동방항공 상하이 경유</div>
@@ -596,6 +599,9 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
 .fdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.fdh h3{margin:0;font-size:17px}.fdl{font-size:18px;font-weight:700}.fdp{font-size:12.5px;color:var(--muted);margin-top:2px}
 .fd p{margin:6px 0 8px;font-size:14px}.fd dl{display:grid;grid-template-columns:52px 1fr;gap:4px 8px;margin:0;font-size:13.5px}.fd dt{color:var(--muted)}.fd dd{margin:0}
 .fdg{display:inline-block;margin-top:8px;font-size:13px;color:var(--lapis)}.fdr[hidden]{display:none}#food h3{font-size:17px}
+.nearb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nearb button{font:inherit;font-size:13px;font-weight:600;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.nearb button span{font-size:20px}.nearb button:active{background:var(--gold-soft)}
+.neart{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.neart a{text-align:center;font-size:13px;font-weight:700;padding:9px 4px;border-radius:10px;background:#fdecec;color:#b3261e;text-decoration:none}
+.nearemb{display:block;margin-top:8px;font-size:13px;color:var(--lapis)}
 .phr{width:100%;border-collapse:collapse;font-size:14px}.phr th{font-size:12px;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}.phr td{padding:7px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
 .phr .ph1{font-size:17px;font-weight:600;white-space:nowrap}.phr .ph1[dir=rtl]{text-align:right}.phr .pr{color:var(--lapis);font-weight:600}
 </style>
@@ -666,6 +672,14 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
 </section>
 <section id="tips">
   <h2>참고</h2>
+  <div class="card" id="nearCard"><h3>🆘 내 근처 찾기 (구글 지도)</h3>
+    <p class="note" style="margin:0 0 8px">버튼을 누르면 지금 있는 곳 근처의 장소를 구글 지도에서 찾습니다. 처음에 위치 권한을 허용해 주세요.</p>
+    <div class="nearb"><button type="button" data-q="pharmacy"><span>💊</span>약국</button><button type="button" data-q="24 hour pharmacy"><span>🌙</span>24시간 약국</button><button type="button" data-q="hospital emergency"><span>🏥</span>병원·응급실</button><button type="button" data-q="police station"><span>👮</span>경찰서</button><button type="button" data-q="ATM"><span>🏧</span>ATM</button><button type="button" data-q="currency exchange"><span>💱</span>환전소</button><button type="button" data-q="public toilet"><span>🚻</span>화장실</button><button type="button" data-q="supermarket"><span>🛒</span>슈퍼마켓</button><button type="button" data-q="Vodafone store"><span>📱</span>휴대폰 매장</button></div>
+    <p class="note" id="nearNote" style="margin:6px 0 0"></p>
+    <div class="neart"><a href="tel:123">🚑 구급차 123</a><a href="tel:126">👮 관광경찰 126</a><a href="tel:122">🚓 경찰 122</a><a href="tel:+82232100404">🇰🇷 영사콜센터</a></div>
+    <a class="nearemb" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy%20of%20the%20Republic%20of%20Korea%20Cairo" target="_blank" rel="noopener">🇰🇷 주이집트 한국대사관 지도 (카이로 도키)</a>
+    <p class="note" style="margin:6px 0 0">상하이(중국)에서는 구글 지도가 막혀 있을 수 있습니다. 중국 긴급 번호는 경찰 110, 구급차 120입니다.</p>
+  </div>
   <div class="card"><h3>🛂 입국·세관</h3><ul class="tips"><li><b>비자</b>: 카이로 공항 디지털 도착비자는 1인 36달러(비자 30 + 수수료 6)이고 카드로 냅니다. 온라인으로 받은 QR은 7일만 유효하니 출발 2일 전쯤 신청합니다. 공항 창구 종이 비자는 30달러 현금입니다.</li><li><b>현금</b>: 외화는 1만 달러 이상이면 입국 때 신고합니다. 이집트 파운드 현금은 1인 5,000파운드까지만 가지고 나갈 수 있으니 남은 돈은 출국 전에 쓰세요.</li><li><b>드론은 가져가지 마세요.</b> 허가 없이는 반입 자체가 금지라 공항에서 압수됩니다.</li><li>유물처럼 보이는 기념품은 영수증을 받아 두고, 돌·조개·산호·유적 조각은 줍지 마세요. 출국 때 문제가 될 수 있습니다.</li><li>여권 사본과 사진은 휴대폰과 종이로 따로 보관합니다. 여행자보험도 출발 전에 들어 두세요.</li></ul></div>
   <div class="card"><h3>💵 돈·팁</h3><ul class="tips"><li>관광지 입장료는 카드만 받는 곳이 많습니다. 반대로 팁·화장실·노점은 현금만 됩니다.</li><li><b>팁(박시시)</b>: 화장실 5–10파운드, 식당은 봉사료가 없으면 10% 정도나 잔돈 올림, 택시·우버는 잔돈 올림, 짐 들어 주면 20–50파운드. 거스름돈이 없는 경우가 많아 10·20·50파운드 지폐를 따로 챙기세요.</li><li>환전은 공항·은행 창구에서 하고 영수증을 받아 두세요. 길거리 환전과 거스름돈 바꿔치기를 조심합니다.</li><li>학생증(ISIC)이 있으면 입장료 대부분이 50% 할인됩니다.</li></ul></div>
   <div class="card"><h3>🏛 관광지</h3><ul class="tips"><li>휴대폰 사진은 대부분 무료지만 <b>플래시는 어디서나 금지</b>입니다. 왕가의 계곡 무덤 안 촬영 규정은 자주 바뀌니 입구에서 확인하세요. DSLR·삼각대는 별도 허가가 필요할 수 있습니다.</li><li>군사시설·경찰·공항·정부 건물·대사관은 찍지 마세요.</li><li>피라미드에서 "입구가 닫혔다", "안에서는 낙타만 탈 수 있다"고 말을 거는 사람은 대부분 비공식 호객꾼입니다. 걸어서 다녀도 됩니다.</li><li>스카프나 장신구를 씌워 주거나 "선물"이라며 주는 물건은 받지 마세요. 나중에 돈을 요구합니다.</li><li>낙타·말·마차는 <b>가격, 시간, 사진 포함 여부</b>를 타기 전에 정하고, 내릴 때 냅니다.</li><li>친절하게 길을 안내하다 파피루스·향수 가게로 데려가는 경우가 많습니다. "라, 슈크란(아니요, 괜찮아요)" 하고 그냥 걸어가면 됩니다. 문제가 생기면 관광경찰(126)을 찾으세요.</li><li>모스크에서는 어깨·무릎을 가리고 신발을 벗습니다. 여성은 머리를 가릴 스카프를 챙기세요.</li></ul></div>
@@ -1194,6 +1208,23 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.c)})});
     var c=store.get('foodC');if(!c||!document.querySelector('.fdr[data-c="'+c+'"]')){var d=new Date(),m=d.getMonth()+1,dd=d.getDate();c=m===12&&dd===19?'shanghai':m===12&&dd>=22&&dd<=23&&d.getHours()<15?'luxor':m===12&&dd===22?'luxor':m===12&&dd>=23&&dd<=24?'hurghada':'cairo'}
     show(c);
+  })();
+  /* ---- 내 근처 찾기 ---- */
+  (function(){
+    var bs=document.querySelectorAll('#nearCard .nearb button'),nn=document.getElementById('nearNote');if(!bs.length)return;
+    var pos=null,at=0;
+    function go(q,w){
+      var u=pos?'https://www.google.com/maps/search/'+encodeURIComponent(q)+'/@'+pos[0].toFixed(5)+','+pos[1].toFixed(5)+',16z':'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' near me');
+      if(w&&!w.closed)w.location.href=u;else window.open(u,'_blank','noopener');
+    }
+    bs.forEach(function(b){b.addEventListener('click',function(){
+      var q=b.dataset.q;
+      if(pos&&Date.now()-at<300000){go(q);return}
+      if(!navigator.geolocation){go(q);return}
+      var w=window.open('about:blank','_blank');nn.textContent='📍 현재 위치를 확인하는 중…';
+      navigator.geolocation.getCurrentPosition(function(p){pos=[p.coords.latitude,p.coords.longitude];at=Date.now();nn.textContent='';go(q,w)},
+        function(){nn.textContent='위치를 못 받아서 구글 지도가 직접 근처를 찾습니다.';go(q,w)},{enableHighAccuracy:true,timeout:8000,maximumAge:120000});
+    })});
   })();
   SP=loadLocal();
   renderSp();note();pull();
