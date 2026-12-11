@@ -147,7 +147,7 @@ ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
       <li><div class="t num">22:30</div><div><div class="what">공항 도착 → 출국 심사·보안 검색</div><div class="meta"><span>MU223 01:00 출발</span></div><div class="note">인천에서 카이로행 탑승권을 받았으면 바로 출국 심사로, 못 받았으면 동방항공 카운터에서 먼저 체크인합니다.</div></div></li>
       <li><div class="t num">01:00</div><div><div class="what">상하이 → 카이로 (MU223)</div><div class="meta"><span>12/20 07:30 카이로 도착</span><span>12시간 30분</span></div></div></li>
     </ol>
-    <p class="note">💴 상하이 외출 예상 3인 약 700위안 (약 13만 3천 원, 경비 시트에 반영). 시간이 빠듯하면 외출을 줄이고 공항에서 기다리세요.</p>
+    <p class="note">💴 상하이 외출 예상 3인 약 700위안 (약 13만 3천 원, 이집트 경비와 별도 계산). 시간이 빠듯하면 외출을 줄이고 공항에서 기다리세요.</p>
   </article>
 
   <article class="day" id="d20" data-date="2026-12-20">
@@ -357,14 +357,14 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
   <div class="tiles num">
     <div class="tile cash"><div class="k">달러 현금 · 남은 돈</div><div class="v" id="tvCash">330달러</div><div class="w" id="twCash">필수 67.94 · 생활비 262.06</div><ul class="req" id="rqCash"></ul></div>
     <div class="tile card2"><div class="k">카드 (도착비자) · 낼 돈</div><div class="v" id="tvCard">108달러</div><div class="w" id="twCard">330달러와 별도</div><ul class="req" id="rqCard"></ul></div>
-    <div class="tile egp"><div class="k">트래블월렛 파운드 · 남은 돈</div><div class="v" id="tvEgp">6,694파운드</div><div class="w" id="twEgp">필수 2,958 · 생활비 3,736</div><ul class="req" id="rqEgp"></ul></div>
+    <div class="tile egp"><div class="k">트래블월렛 파운드 · 남은 돈</div><div class="v" id="tvEgp">11,315파운드</div><div class="w" id="twEgp">필수 2,958 · 생활비 8,357</div><ul class="req" id="rqEgp"></ul></div>
     <div class="tile res"><div class="k">예비금 (카드) · 남은 돈</div><div class="v" id="tvRes">200,000원</div><div class="w" id="twRes">안 쓰면 그대로</div></div>
   </div>
 
   <div class="card num" id="spendCard">
     <h3>생활비 쓴 돈 기록</h3>
     <div class="split"><span>달러 현금 생활비 남음<small>식비·교통·팁, 현지에서 파운드로 환전</small></span><span class="r" id="slCash">262.06달러</span></div>
-    <div class="split"><span>트래블월렛 파운드 생활비 남음<small>ATM 인출·카드 결제</small></span><span class="r" id="slEgp">3,736파운드</span></div>
+    <div class="split"><span>트래블월렛 파운드 생활비 남음<small>ATM 인출·카드 결제</small></span><span class="r" id="slEgp">8,357파운드</span></div>
     <form id="spForm" class="spf" autocomplete="off">
       <label>무엇을 샀나요<input id="spWhat" maxlength="60" placeholder="예: 점심 코샤리 3인분" required></label>
       <div class="spr">
@@ -395,7 +395,6 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
     <h3>전체 예산</h3>
     <div class="split"><span>결제 완료</span><span class="r">3,584,347원</span></div>
     <div class="split"><span>남은 결제 + 생활비</span><span class="r">915,653원</span></div>
-    <div class="split"><span>└ 상하이 경유 외출 12/19<small>약 700위안 · 알리페이</small></span><span class="r">133,000원</span></div>
     <div class="tot"><span>합계 (예비금 제외)</span><span>4,500,000원</span></div>
     <div class="tot" style="color:var(--muted);font-weight:600"><span>예비금 포함</span><span>4,700,000원</span></div>
     <details>
@@ -598,7 +597,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   var API='https://script.google.com/macros/s/AKfycbz71ueHbL1E1SQhW2g0Lir2In_wv9LLb5VKuc67bOK77A98WOj_brfeT4MPjEs7N8bX/exec'; /* 구글 시트 연결 주소 (Apps Script 웹 앱) */
   var KEY='eg26-7c59005fc4c1';
   var syncNote=document.getElementById('syncNote'),online=false,lastSync=0;
-  var TILE={cash:{tot:330,life:262.06,items:{'pay-h20':16.56,'pay-h22':15.30,'pay-hrg':36.08}},egp:{tot:6694,life:3736,items:{'pay-sim':558,'pay-saq':2400}}};
+  var TILE={cash:{tot:330,life:262.06,items:{'pay-h20':16.56,'pay-h22':15.30,'pay-hrg':36.08}},egp:{tot:11315,life:8357,items:{'pay-sim':558,'pay-saq':2400}}};
   function f2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
   function f0(n){return Math.round(n).toLocaleString('en-US')}
   var REQ={Cash:[['pay-h20','12/20 숙소',16.56],['pay-h22','12/22 숙소',15.30],['pay-hrg','후르가다 현지 결제',36.08]],Egp:[['pay-sim','유심',558],['pay-saq','사카라·다슈르',2400]],Card:[['pay-visa','도착비자 3인',108]]};
