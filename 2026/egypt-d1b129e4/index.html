@@ -240,6 +240,7 @@ ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
 .wx .we{font-size:26px;line-height:1}.wx small{color:var(--muted);font-size:12px}
 .wear{font-size:12.5px;color:var(--ink);margin-top:3px;line-height:1.5}
 .wx.live small{color:var(--ok,#1a7f37)}
+.spwr{display:flex;gap:6px}.spwr input{flex:1;min-width:0}.spwr button{flex:0 0 auto;width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);font-size:18px}
 .wxrow{display:grid;grid-template-columns:24px 1fr auto;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .wxrow small{grid-column:2/4;color:var(--muted);font-size:12px}
 .wxall p.wear{margin:8px 0 0}
@@ -328,6 +329,7 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
         <label>통화·결제<select id="spCur"><option value="파운드">파운드 (트래블월렛)</option><option value="달러">달러 (현금)</option><option value="원">원 (예비금 카드)</option></select></label>
       </div>
       <label>날짜·시각<input id="spWhen" type="datetime-local" required></label>
+      <label>장소<span class="spwr"><input id="spWhere" maxlength="60" placeholder="자동으로 채워집니다"><button type="button" id="spLoc" aria-label="현재 위치로 장소 다시 찾기">📍</button></span></label>
       <div class="spb"><button type="submit" class="mbtn" id="spSubmit">기록하기</button><button type="button" class="spcancel" id="spCancel" hidden>취소</button></div>
     </form>
     <p class="note" id="spNote">기록은 이 휴대폰에만 저장됩니다.</p>
@@ -603,7 +605,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   function applyState(s){
     online=true;lastSync=Date.now();
     Object.keys(s.pay||{}).forEach(function(k){setPaid(k,!!s.pay[k])});
-    SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw}});
+    SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw,where:x.where||''}});
     store.set('spend',JSON.stringify(SP));
     if(typeof renderSp==='function'&&spList) renderSp();
     note();
@@ -624,7 +626,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     spList.textContent='';
     SP.slice().reverse().forEach(function(x){
       var li=document.createElement('li'),w=document.createElement('span'),a=document.createElement('span'),b=document.createElement('button');
-      w.className='sw';w.textContent=x.what;var sm=document.createElement('small');sm.textContent=when(x.t)+' · '+(x.cur==='달러'?'달러 현금':x.cur==='파운드'?'트래블월렛':'예비금 카드');w.appendChild(sm);
+      w.className='sw';w.textContent=x.what;var sm=document.createElement('small');sm.textContent=when(x.t)+(x.where?' · 📍'+x.where:'')+' · '+(x.cur==='달러'?'달러 현금':x.cur==='파운드'?'트래블월렛':'예비금 카드');w.appendChild(sm);
       a.className='sa';a.textContent=fmtAmt(x);if(x.cur!=='원'){var k=document.createElement('small');k.textContent='약 '+Math.round(x.krw).toLocaleString('ko-KR')+'원';a.appendChild(k)}
       var ed=document.createElement('button');ed.type='button';ed.textContent='✎';ed.setAttribute('aria-label',x.what+' 기록 수정');
       ed.addEventListener('click',function(){startEdit(x)});
@@ -652,27 +654,55 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   spWhen.addEventListener('input',function(){whenDirty=true});
   spForm.addEventListener('focusin',nowWhen);
   setInterval(nowWhen,30000);nowWhen();
+
+  /* ---- 장소 자동 입력: GPS → 가게·거리 이름, 안 되면 그날 일정의 도시 ---- */
+  var spWhere=document.getElementById('spWhere'),whereDirty=false,geoBusy=false,geoAt=0,geoName='';
+  function cityAt(t){var d=new Date(t),m=d.getMonth()+1,day=d.getDate(),h=d.getHours();
+    if(m!==12||day<19) return '';
+    if(day<=19) return '인천·상하이'; if(day<=21) return '카이로·기자'; if(day===22) return '룩소르';
+    if(day===23) return h<15?'룩소르':'후르가다'; if(day===24) return h<20?'후르가다':'카이로 가는 버스';
+    if(day<=26) return '카이로'; return '상하이·인천'}
+  function setWhere(v){if(!whereDirty&&!editId&&v) spWhere.value=v}
+  function geoLabel(a,n){a=a||{};var parts=[n||a.amenity||a.shop||a.tourism||a.building||a.road,a.suburb||a.neighbourhood||a.quarter,a.city||a.town||a.village||a.state];
+    var out=[];parts.forEach(function(p){if(p&&out.indexOf(p)<0)out.push(p)});return out.slice(0,3).join(', ')}
+  function findPlace(force){
+    setWhere(cityAt(fromLocalInput(spWhen.value)));
+    if(!navigator.geolocation||geoBusy) return;
+    if(!force&&geoName&&Date.now()-geoAt<120000){setWhere(geoName);return}
+    geoBusy=true;spLocBtn.textContent='⏳';
+    navigator.geolocation.getCurrentPosition(function(p){
+      var la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);
+      fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=ko,en&lat='+la+'&lon='+lo)
+      .then(function(r){return r.json()}).then(function(j){var n=geoLabel(j.address,j.name);if(n){geoName=n;geoAt=Date.now();setWhere(n)}})
+      .catch(function(){}).then(function(){geoBusy=false;spLocBtn.textContent='📍'});
+    },function(){geoBusy=false;spLocBtn.textContent='📍'},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+  }
+  var spLocBtn=document.getElementById('spLoc');
+  spLocBtn.addEventListener('click',function(){whereDirty=false;spWhere.value='';findPlace(true)});
+  spWhere.addEventListener('input',function(){whereDirty=true});
+  spForm.addEventListener('focusin',function(e){if(e.target!==spWhere&&e.target!==spLocBtn) findPlace(false)});
+  spWhen.addEventListener('change',function(){if(!geoName) setWhere(cityAt(fromLocalInput(spWhen.value)))});
   function startEdit(x){
     editId=x.id;
-    document.getElementById('spWhat').value=x.what;document.getElementById('spAmt').value=x.amt;document.getElementById('spCur').value=x.cur;spWhen.value=toLocalInput(x.t);
+    document.getElementById('spWhat').value=x.what;document.getElementById('spAmt').value=x.amt;document.getElementById('spCur').value=x.cur;spWhen.value=toLocalInput(x.t);spWhere.value=x.where||'';whereDirty=true;
     spSubmit.textContent='수정 저장';spCancel.hidden=false;spForm.classList.add('editing');renderSp();
     spForm.scrollIntoView({block:'center'});
   }
   function endEdit(){
-    editId=null;whenDirty=false;spForm.reset();spSubmit.textContent='기록하기';spCancel.hidden=true;spForm.classList.remove('editing');nowWhen();
+    editId=null;whenDirty=false;whereDirty=false;spForm.reset();spSubmit.textContent='기록하기';spCancel.hidden=true;spForm.classList.remove('editing');nowWhen();
   }
   spCancel.addEventListener('click',function(){endEdit();renderSp()});
   spForm.addEventListener('submit',function(e){
     e.preventDefault();
-    var what=document.getElementById('spWhat').value.trim(),amt=parseFloat(document.getElementById('spAmt').value),cur=document.getElementById('spCur').value,t=fromLocalInput(spWhen.value);
+    var what=document.getElementById('spWhat').value.trim(),amt=parseFloat(document.getElementById('spAmt').value),cur=document.getElementById('spCur').value,t=fromLocalInput(spWhen.value),where=spWhere.value.trim();
     if(!what||!(amt>0)) return;
     if(editId){
-      var x={id:editId,t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur)};
+      var x={id:editId,t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur),where:where};
       SP=SP.map(function(y){return y.id===editId?x:y});endEdit();renderSp();
       store.set('spend',JSON.stringify(SP));
       send({action:'save',item:x});return;
     }
-    addSp({id:'s'+Date.now()+Math.floor(Math.random()*1000),t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur)});
+    addSp({id:'s'+Date.now()+Math.floor(Math.random()*1000),t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur),where:where});
     document.getElementById('spWhat').value='';document.getElementById('spAmt').value='';whenDirty=false;nowWhen();document.getElementById('spWhat').focus();
   });
   SP=loadLocal();
