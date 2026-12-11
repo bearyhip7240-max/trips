@@ -105,10 +105,10 @@ ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
   <p class="lead">오늘 날짜는 금색, 지금 할 일은 초록색으로 표시됩니다. <span class="pill ok">완료</span>는 이미 결제한 것, <span class="pill due">현지 결제</span>는 그날 내야 하는 돈입니다.</p>
   <div class="seg" role="group" aria-label="보기 방식"><button type="button" id="vDay" aria-pressed="false">그날 일정만</button><button type="button" id="vAll" aria-pressed="true">전체 보기</button></div>
   <details class="dmap wxall" open><summary>🌤️ 여행 기간 날씨 · <span id="wxSrc">12월 평년 기준</span></summary><div class="dmapin">
-    <div class="wxrow"><span>☀️</span><b>룩소르</b><span class="num">24° / 9°</span><small>습도 55%</small></div>
-    <div class="wxrow"><span>☀️</span><b>후르가다</b><span class="num">23° / 15°</span><small>습도 50% · 바닷물 24°</small></div>
-    <div class="wxrow"><span>🌤️</span><b>카이로·기자</b><span class="num">21° / 11°</span><small>습도 60%</small></div>
-    <div class="wxrow"><span>🥶</span><b>인천</b><span class="num">3° / -5°</span><small>출발·도착</small></div>
+    <div class="wxrow" data-c="lux"><span>☀️</span><b>룩소르</b><span class="num">24° / 9°</span><small>습도 55%</small></div>
+    <div class="wxrow" data-c="hrg"><span>☀️</span><b>후르가다</b><span class="num">23° / 15°</span><small>습도 50% · 바닷물 24°</small></div>
+    <div class="wxrow" data-c="cai"><span>🌤️</span><b>카이로·기자</b><span class="num">21° / 11°</span><small>습도 60%</small></div>
+    <div class="wxrow" data-c="inc"><span>🥶</span><b>인천</b><span class="num">3° / -5°</span><small>출발·도착</small></div>
     <p class="wear">👕 비는 거의 오지 않고 낮엔 한국 늦봄, 아침저녁엔 늦가을 날씨입니다. 반팔·긴팔 티, 가디건이나 경량패딩, 바람막이, 편한 운동화, 모자·선글라스·선크림이 기본입니다. 후르가다용 수영복과 야간버스용 겉옷을 따로 챙기세요.</p>
     <p class="note" style="margin:6px 0 0">평년 기록 기준입니다. 실제 예보는 출발이 가까워지면 바꿔 넣을 수 있습니다.</p>
   </div></details>
@@ -243,6 +243,7 @@ ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
 .spwr{display:flex;gap:6px}.spwr input{flex:1;min-width:0}.spwr button{flex:0 0 auto;width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);font-size:18px}
 .wxrow{display:grid;grid-template-columns:24px 1fr auto;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .wxrow small{grid-column:2/4;color:var(--muted);font-size:12px}
+.wxrow small.now{color:var(--ok,#1a7f37);font-weight:600}
 .wxall p.wear{margin:8px 0 0}
 .day>.dmap{margin:8px 14px 4px}
 .mtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
@@ -399,7 +400,8 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
       <div><label for="rUSD">1달러 = 원</label><input id="rUSD" type="number" inputmode="decimal" value="1347" step="any"></div>
       <div><label for="rEGP">1달러 = 파운드</label><input id="rEGP" type="number" inputmode="decimal" value="46.8" step="any"></div>
     </div>
-    <p class="note">지금 환율은 아래 버튼으로 확인하고, 다르면 위 두 칸을 고치세요. 고친 값은 이 휴대폰에 저장됩니다.</p>
+    <p class="note" id="rateNote">실시간 환율을 불러오는 중입니다…</p>
+    <button type="button" class="spcancel" id="rateLive" hidden>실시간 환율로 되돌리기</button>
     <div class="live">
       <a href="https://www.google.com/finance/quote/USD-KRW" target="_blank" rel="noopener">달러→원 지금 환율</a>
       <a href="https://www.google.com/finance/quote/USD-EGP" target="_blank" rel="noopener">달러→파운드 지금 환율</a>
@@ -719,8 +721,11 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     var boxes=[].slice.call(document.querySelectorAll('.wx[data-d]')),hit=0,todo=0;
     Object.keys(C).forEach(function(k){
       var c=C[k];todo++;
-      fetch('https://api.open-meteo.com/v1/forecast?latitude='+c[0]+'&longitude='+c[1]+'&daily=weather_code,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean&timezone=auto&forecast_days=16')
+      fetch('https://api.open-meteo.com/v1/forecast?latitude='+c[0]+'&longitude='+c[1]+'&current=temperature_2m,weather_code,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean&timezone=auto&forecast_days=16')
       .then(function(r){return r.json()}).then(function(j){
+        var cu=j.current,row=document.querySelector('.wxrow[data-c="'+k+'"]');
+        if(cu&&row&&cu.temperature_2m!=null){var nw=row.querySelector('.now')||document.createElement('small');nw.className='now';
+          nw.textContent='지금 '+emo(cu.weather_code)+' '+Math.round(cu.temperature_2m)+'° · 습도 '+Math.round(cu.relative_humidity_2m)+'%';row.appendChild(nw)}
         var d=j.daily;if(!d||!d.time) return;
         boxes.forEach(function(b){
           if(b.dataset.c!==k) return; var i=d.time.indexOf(b.dataset.d); if(i<0||d.temperature_2m_max[i]==null) return;
@@ -769,9 +774,25 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     document.getElementById('oEGP').textContent=f(usd*e,0)+'파운드';
   }
   [amt,cur].forEach(function(el){el.addEventListener('input',calc)});
-  rU.addEventListener('input',function(){store.set('rate-usd',rU.value);calc();addKrw()});
-  rE.addEventListener('input',function(){store.set('rate-egp',rE.value);calc();addKrw()});
-  calc();addKrw();
+  var rateNote=document.getElementById('rateNote'),rateLive=document.getElementById('rateLive');
+  function rateChanged(){calc();addKrw();if(typeof updTiles==='function')updTiles()}
+  function manual(){store.set('rate-manual','1');rateLive.hidden=false;rateNote.textContent='직접 고친 환율을 쓰는 중입니다.'}
+  rU.addEventListener('input',function(){store.set('rate-usd',rU.value);manual();rateChanged()});
+  rE.addEventListener('input',function(){store.set('rate-egp',rE.value);manual();rateChanged()});
+  /* 실시간 환율: open.er-api.com (하루 한 번 갱신, 키 없음) */
+  function liveRates(){
+    fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(j){
+      var k=j&&j.rates&&j.rates.KRW,e=j&&j.rates&&j.rates.EGP; if(!k||!e) throw 0;
+      var when=new Date((j.time_last_update_unix||0)*1000),ws=(when.getMonth()+1)+'/'+when.getDate()+' '+pad(when.getHours())+':'+pad(when.getMinutes());
+      store.set('rate-live',JSON.stringify({k:k,e:e,ws:ws}));
+      if(store.get('rate-manual')==='1'){rateNote.textContent='직접 고친 환율을 쓰는 중입니다. 실시간: 1달러 = '+Math.round(k).toLocaleString('ko-KR')+'원 · '+e.toFixed(2)+'파운드 ('+ws+' 기준)';rateLive.hidden=false;return}
+      rU.value=Math.round(k*10)/10;rE.value=Math.round(e*100)/100;store.set('rate-usd',rU.value);store.set('rate-egp',rE.value);
+      rateNote.textContent='실시간 환율입니다 ('+ws+' 기준, 하루 한 번 갱신). 다르면 두 칸을 직접 고치세요.';rateChanged();
+    }).catch(function(){rateNote.textContent='실시간 환율을 못 불러와 마지막 값을 씁니다. 다르면 두 칸을 직접 고치세요.'});
+  }
+  rateLive.addEventListener('click',function(){store.set('rate-manual','0');rateLive.hidden=true;liveRates()});
+  if(store.get('rate-manual')==='1'){rateLive.hidden=false}
+  calc();addKrw();liveRates();
 
   /* ---- 탭: 해당 항목만 보이기 ---- */
   var SECS=['schedule','money','calc','flights','tips'];
