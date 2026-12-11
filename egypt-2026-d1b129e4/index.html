@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이집트 가족 여행</title>
+<meta name="claude:search" content="12월 이집트 3인 가족 여행을 휴대폰으로 보는 여행 안내 페이지입니다. 날짜별 일정표, 날짜별 지도, 항공편과 숙소, 결제한 것과 남은 결제, 달러·이집트 파운드 예산, 환율 계산기, 여행 팁을 한 화면 스크롤로 보여 줍니다. 여행 가이드북, 여행 일정 앱과 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 나일 청금석(라피스) + 사막 금빛. 한 줄 세로 스크롤, 상단 고정 바로가기. */
+:root{--bg:#f4f2ec;--card:#fffdf8;--ink:#1d2433;--muted:#6b6f78;--line:#e3ddd0;--lapis:#1f4e8c;--lapis-soft:#e3ebf6;--gold:#b5852a;--gold-soft:#f6ecd6;--ok:#2f7a4f;--ok-soft:#e2f1e8;--due:#b3541e;--due-soft:#fbe9dd;--display:"Gowun Batang",serif;--body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151d;--card:#1a202b;--ink:#ebe7dd;--muted:#9aa0ab;--line:#2c3441;--lapis:#8db4ec;--lapis-soft:#1d2a40;--gold:#dcb563;--gold-soft:#2e2616;--ok:#7fcf9e;--ok-soft:#173022;--due:#f0a274;--due-soft:#3a2216;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151d;--card:#1a202b;--ink:#ebe7dd;--muted:#9aa0ab;--line:#2c3441;--lapis:#8db4ec;--lapis-soft:#1d2a40;--gold:#dcb563;--gold-soft:#2e2616;--ok:#7fcf9e;--ok-soft:#173022;--due:#f0a274;--due-soft:#3a2216;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}.num{font-variant-numeric:tabular-nums}
+a{color:var(--lapis)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--lapis);color:#fff;padding:22px 0 20px}
+:root[data-theme="dark"] .top{background:#18294a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:#18294a}}
+.top h1{font-size:27px;color:#fff}
+.top .sub{opacity:.88;font-size:14px;margin-top:4px}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:13px}
+.route span{background:rgba(255,255,255,.14);border-radius:12px;padding:3px 10px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.route span small{font-size:10.5px;opacity:.8}
+.route span.via{background:transparent;border:1px dashed rgba(255,255,255,.45)}
+.route i{font-style:normal;opacity:.7;align-self:center}
+.today{margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px}
+.today b{font-size:18px;display:block}
+.today a{color:#fff;font-weight:600}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>이집트 가족 여행</h1>
+    <div class="sub num">2026.12.19(토) – 12.27(일) · 3인 · 중국동방항공 상하이 경유</div>
+    <div class="route" aria-label="이동 경로"><span class="via">상하이<small>12/19 경유</small></span><i>→</i><span>카이로·기자<small>12/20–21</small></span><i>→</i><span>룩소르<small>12/22–23</small></span><i>→</i><span>후르가다<small>12/23–24</small></span><i>→</i><span>카이로<small>12/25–26</small></span><i>→</i><span class="via">상하이<small>12/27 경유</small></span></div>
+    <div class="today" id="today"><b id="todayTitle">출발까지 D-8</b><span id="todayText">12월 19일(토) 16:10 인천 출발</span></div>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.tabbed main>section:not(.on),body.tabbed section:not(.on){display:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+</style>
+<nav class="nav" aria-label="바로가기"><div class="wrap">
+  <a href="#all">전체</a><a href="#schedule">일정</a><a href="#money">경비</a><a href="#calc">환율 계산</a><a href="#flights">항공·숙소</a><a href="#tips">참고</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+section{padding:26px 0 6px}
+section>h2{font-size:22px;margin-bottom:4px}
+.lead{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.days a{flex:0 0 auto;text-decoration:none;text-align:center;min-width:54px;padding:6px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:12px;line-height:1.3}
+.days a b{display:block;font-size:16px}
+.days a.is-today{background:var(--gold);border-color:var(--gold);color:#fff}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.day.is-today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.dhead{padding:14px 16px 12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+.dhead .date{font-family:var(--display);font-size:24px;color:var(--lapis);grid-row:span 2}
+.dhead h3{font-size:17px}
+.dhead .stay{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--gold);color:#fff;margin-left:6px;vertical-align:2px}
+ol.tl{list-style:none;margin:0;padding:6px 16px 10px}
+ol.tl li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+ol.tl li:last-child{border-bottom:0}
+.t{font-weight:700;color:var(--lapis);font-size:13.5px}
+.what{font-weight:600}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.meta span+span::before{content:" · "}
+.cost{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.pill{font-size:12px;border-radius:6px;padding:1px 7px;background:var(--lapis-soft);color:var(--lapis);font-weight:500}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.due{background:var(--due-soft);color:var(--due);font-weight:600}
+.sublist{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.sublist li{display:list-item!important;border:0!important;padding:1px 0!important}
+.bus .what{color:var(--gold)}
+ol.tl li.cur-item{background:#dcfce7;margin:0 -16px;padding-left:12px;padding-right:16px;border-left:4px solid #16a34a;border-bottom-color:transparent}
+ol.tl li.next-item{background:#f0fdf4;margin:0 -16px;padding-left:12px;padding-right:16px;border-left:4px dashed #86efac}
+ol.tl li .ntag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:2px;background:#16a34a;color:#fff}
+ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:9px;padding:9px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:#fff}
+.days a.sel{outline:2px solid var(--lapis);outline-offset:-2px}
+#schedule.oneday .day:not(.show){display:none}
+</style>
+<section id="schedule">
+  <h2>날짜별 일정</h2>
+  <p class="lead">오늘 날짜는 금색, 지금 할 일은 초록색으로 표시됩니다. <span class="pill ok">완료</span>는 이미 결제한 것, <span class="pill due">현지 결제</span>는 그날 내야 하는 돈입니다.</p>
+  <div class="seg" role="group" aria-label="보기 방식"><button type="button" id="vDay" aria-pressed="false">그날 일정만</button><button type="button" id="vAll" aria-pressed="true">전체 보기</button></div>
+  <details class="dmap wxall" open><summary>🌤️ 여행 기간 날씨 · <span id="wxSrc">12월 평년 기준</span></summary><div class="dmapin">
+    <div class="wxrow"><span>☀️</span><b>룩소르</b><span class="num">24° / 9°</span><small>습도 55%</small></div>
+    <div class="wxrow"><span>☀️</span><b>후르가다</b><span class="num">23° / 15°</span><small>습도 50% · 바닷물 24°</small></div>
+    <div class="wxrow"><span>🌤️</span><b>카이로·기자</b><span class="num">21° / 11°</span><small>습도 60%</small></div>
+    <div class="wxrow"><span>🥶</span><b>인천</b><span class="num">3° / -5°</span><small>출발·도착</small></div>
+    <p class="wear">👕 비는 거의 오지 않고 낮엔 한국 늦봄, 아침저녁엔 늦가을 날씨입니다. 반팔·긴팔 티, 가디건이나 경량패딩, 바람막이, 편한 운동화, 모자·선글라스·선크림이 기본입니다. 후르가다용 수영복과 야간버스용 겉옷을 따로 챙기세요.</p>
+    <p class="note" style="margin:6px 0 0">평년 기록 기준입니다. 실제 예보는 출발이 가까워지면 바꿔 넣을 수 있습니다.</p>
+  </div></details>
+  <details class="dmap" id="mapall"><summary>🗺 전체 지도 · 카이로 → 룩소르 → 후르가다</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="전체 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M361.7,275L356.5,267.7L358,265.4L359.8,261.8L359,257.1L358,253.9L355.4,247.9L346.7,233.2L344.4,231.1L340.7,228.6L338.5,222.1L337.4,216.4L331.4,213.6L321.2,192.8L315.2,185.5L312.9,180.6L306,172.6L302.8,164.5L295.8,157.1L289.8,144.2L280.6,131.2L276.6,129L267.2,128.1L263.1,127.1L259.4,129.9L259.1,126.3L261.7,121.3L265.3,110.8L266.1,101.6L271.8,74.1L273.1,68.3L272.7,65.3L270.1,68.7L268,70.6L263.6,77.7L259.1,100L252.7,117.3L252,128.1L250.9,132L247.8,137.5L244.1,142.8L237.4,140.1L226.5,130.7L220.2,121.7L213.5,115.9L207.1,108.2L205.3,102.7L205.5,99.1L202.6,90.4L200.5,86.3L192.7,77L190.6,72.1L188.8,69.9L187.1,66.8L184.3,54.6L181.1,46.9L177.7,49.1L178.2,52.3L175.2,56.8L173.3,62L174.8,66.2L181.1,72.7L182.5,75.5L184,81.5L183.7,89.8L184.7,92.6L189.5,98.7L191.2,102.3L192.2,105.5L193.8,108.3L198.5,113.7L205.3,123.7L211.8,130.5L216.6,133.8L218.5,137.1L218.9,145.5L218.6,149.6L222.7,157.1L224.2,161L228.2,164.1L230,167.7L231.6,173.5L234.1,190.6L237.6,194.7L248.2,217L257.2,231.1L261.6,241.6L268.1,254.3L277.8,275L-5,275L-5,-5L3.5,-5L6.4,-2.6L27.2,-0.6L38.3,4.2L44.6,8.1L48.4,9.2L51.7,9.1L56.2,7.6L61.9,4.9L68.1,1.2L76.4,-5L162.3,-5L162.3,-5L163.6,-2.4L167.6,-3.6L168.7,-5L177.3,-5L177.3,-5L179.9,-2.8L182.6,-1.3L185.6,-1.6L192.2,-3.6L194,-3.3L199.9,-5L203.1,-5L203.1,-5L203.7,-3.9L205.1,-2L212,-4.1L223,-4.1L226.6,-5L365,-5L365,275ZM346,244.1L345,244.1L342.3,241.2L340.8,239.1L339.2,237.7L331.9,234.9L330.8,233L332,231.2L332.7,233L334.1,234.1L340.1,236.7L346.8,242.3L348,242.8ZM334.4,230.2L334,230.8L332.3,229.2L332.5,226L333.8,224.2L333.7,226.7L334.4,229.2Z"/><path class="border" d="M271.8,74.1L279.9,75.5L286.6,76.7L296.3,78.4L306.5,80.2L312.3,81.2L314.3,80.8L322.5,74L329.9,67.9L334.2,60.5L338.5,53.2L340.4,51.6L347,50.3L357.4,48.1L365,46.6M365,-1.8L362.3,-4.8L362.1,-5M272.7,65.3L274.6,55.1L275.7,50.3L276.3,46.8L279.1,39.6L278.7,37.2L279.4,28.9L279.1,27.3L280.3,22.7L282.6,16.1L285,10.4L285.9,7.9L288.3,2.4L290.4,-4.2L290.2,-5M270.1,68.7L268.7,64.9L265.8,54.1L263.6,46.6L260.8,37.4L255.8,26.2L255.4,23.5L254.3,19.6L250.9,9.3L248.2,1.9L245.9,-5"/><path class="nile" d="M141.8,38.3L131.9,40.5L130.4,43.2L130.2,45.8L130.6,48L131.5,51.5L131.2,56.8L125.5,86.4L112.2,128.4L128.5,167.9L147.9,194.3L187,211.3L183.2,228.6L183.7,229.9L183.9,230.7L183.5,231.6L180.6,247.6L187.8,275"/><g class="scale"><line x1="20" y1="254" x2="95.5" y2="254"/><text x="20" y="249">200km</text></g><circle cx="129.3" cy="44.9" r="7" class="pin"/><text x="140.3" y="48.9" class="city">카이로·기자</text><circle cx="183.6" cy="230.3" r="7" class="pin"/><text x="194.6" y="234.3" class="city">룩소르</text><circle cx="231.1" cy="166.6" r="7" class="pin"/><text x="242.1" y="170.6" class="city">후르가다</text></svg></div><ol class="mlist"><li class="mcity">카이로·기자</li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Cairo%20International%20Airport" target="_blank" rel="noopener">카이로 공항</a></li><li><span class="pnum h">·</span><a href="https://www.google.com/maps/search/?api=1&query=Lotus%20Pyramids%20Hotel%20Giza" target="_blank" rel="noopener">Lotus Pyramids Hotel (숙소)</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Giza%20Pyramids" target="_blank" rel="noopener">기자 피라미드·스핑크스</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Pyramid%20of%20Djoser%20Saqqara" target="_blank" rel="noopener">사카라 (조세르 피라미드)</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Bent%20Pyramid%20Dahshur" target="_blank" rel="noopener">다슈르 (굴절·붉은 피라미드)</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Egyptian%20Museum" target="_blank" rel="noopener">이집트 대박물관 (GEM)</a></li><li><span class="pnum b">·</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo" target="_blank" rel="noopener">고버스 타흐리르 정류장 (버스)</a></li><li><span class="pnum h">·</span><a href="https://www.google.com/maps/search/?api=1&query=Wake%20UP%20Cairo%20Hostel" target="_blank" rel="noopener">Wake UP Cairo Hostel (숙소)</a></li><li><span class="pnum h">·</span><a href="https://www.google.com/maps/search/?api=1&query=Castle%20hotel%2053%20Noubar%20street%20Cairo" target="_blank" rel="noopener">Castle Hotel (숙소)</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Citadel%20of%20Saladin%20Cairo" target="_blank" rel="noopener">시타델·무함마드 알리 모스크</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Khan%20el-Khalili" target="_blank" rel="noopener">칸 엘칼릴리 시장</a></li><li class="mcity">룩소르</li><li><span class="pnum h">·</span><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Square%20Hostel%20Luxor" target="_blank" rel="noopener">Grand Square Hostel Luxor (숙소)</a></li><li><span class="pnum b">·</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Luxor%20Ramsis%20Street" target="_blank" rel="noopener">고버스 룩소르 정류장 (버스)</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Valley%20of%20the%20Kings" target="_blank" rel="noopener">왕가의 계곡</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Mortuary%20Temple%20of%20Hatshepsut" target="_blank" rel="noopener">하트셉수트 장제전</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Colossi%20of%20Memnon" target="_blank" rel="noopener">멤논 거상</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Luxor%20Temple" target="_blank" rel="noopener">룩소르 신전</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Karnak%20Temple" target="_blank" rel="noopener">카르낙 신전</a></li><li class="mcity">후르가다</li><li><span class="pnum h">·</span><a href="https://www.google.com/maps/search/?api=1&query=Dream%20House%20Sheraton%20Street%20Hurghada" target="_blank" rel="noopener">Dream House (숙소)</a></li><li><span class="pnum b">·</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar" target="_blank" rel="noopener">고버스 후르가다 정류장 (버스)</a></li><li><span class="pnum">·</span><a href="https://www.google.com/maps/search/?api=1&query=Giftun%20Island%20Hurghada" target="_blank" rel="noopener">기프툰섬</a></li></ol></div></details>
+  <nav class="days" aria-label="날짜 선택">
+    <a href="#d19" data-date="2026-12-19">토<b>19</b></a><a href="#d20" data-date="2026-12-20">일<b>20</b></a><a href="#d21" data-date="2026-12-21">월<b>21</b></a><a href="#d22" data-date="2026-12-22">화<b>22</b></a><a href="#d23" data-date="2026-12-23">수<b>23</b></a><a href="#d24" data-date="2026-12-24">목<b>24</b></a><a href="#d25" data-date="2026-12-25">금<b>25</b></a><a href="#d26" data-date="2026-12-26">토<b>26</b></a><a href="#d27" data-date="2026-12-27">일<b>27</b></a>
+  </nav>
+
+  <article class="day" id="d19" data-date="2026-12-19">
+    <div class="dhead"><div class="date num">12.19</div><h3>토 · 출발</h3><div class="stay">숙박: 기내 (상하이 경유)</div></div>
+    <div class="wx" data-d="2026-12-19" data-c="inc"><span class="we" aria-hidden="true">🥶</span><div><b class="num">인천 3° / -5°</b> <small>상하이 11° / 3°</small><div class="wear">👕 두꺼운 외투로 출발하고, 기내와 상하이 공항은 얇은 옷을 겹쳐 입어 조절하세요. 외투는 이집트에서도 아침저녁에 씁니다.</div></div></div>
+    <ol class="tl">
+      <li><div class="t num">16:10</div><div><div class="what">인천 → 상하이 푸동 (MU5012)</div><div class="meta"><span>17:20 상하이 도착</span><span>2시간 10분</span><span>인천공항 제1터미널</span></div></div></li>
+      <li><div class="t">밤</div><div><div class="what">상하이 푸동 경유 대기</div><div class="meta"><span>17:20 – 01:00, 약 7시간 40분</span></div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d20" data-date="2026-12-20">
+    <div class="dhead"><div class="date num">12.20</div><h3>일 · 카이로 도착, 기자 피라미드</h3><div class="stay">숙박: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Lotus%20Pyramids%20Hotel%2C%20Al%20Haram%2C%20Giza%2C%20Egypt" target="_blank" rel="noopener">Lotus Pyramids Hotel 📍</a></div></div>
+    <div class="wx" data-d="2026-12-20" data-c="cai"><span class="we" aria-hidden="true">🌤️</span><div><b class="num">21° / 11°</b> <small>카이로·기자 · 습도 약 60%</small><div class="wear">👕 낮엔 긴팔 티 한 장, 아침저녁엔 가디건이나 경량패딩. 피라미드는 모래바람과 햇빛이 세서 운동화·선글라스·모자를 챙기세요.</div></div></div>
+    <details class="dmap" id="map-d20"><summary>🗺 이 날 지도</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="12/20 기자 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M-5,-5L365,-5L365,275L-5,275ZM-5,-5L365,-5L365,275L-5,275Z"/><path class="nile" d="M365,36.3L180.7,77.3L152.3,126.6L148.7,175.8L155.8,216.8L171.6,275"/><g class="scale"><line x1="20" y1="254" x2="93.6" y2="254"/><text x="20" y="249">10km</text></g><a href="https://www.google.com/maps/search/?api=1&query=Cairo%20International%20Airport" target="_blank" rel="noopener"><circle cx="277" cy="75.8" r="9" class="pin"/><text x="277" y="79.39999999999999" class="pn">1</text></a><a href="https://www.google.com/maps/search/?api=1&query=Lotus%20Pyramids%20Hotel%20Giza" target="_blank" rel="noopener"><circle cx="88" cy="189.3" r="9" class="pin h"/><text x="88" y="192.9" class="pn">2</text></a><a href="https://www.google.com/maps/search/?api=1&query=Giza%20Pyramids" target="_blank" rel="noopener"><circle cx="117" cy="194.4" r="9" class="pin"/><text x="117" y="198" class="pn">3</text></a></svg></div><ol class="mlist"><li><span class="pnum">1</span><a href="https://www.google.com/maps/search/?api=1&query=Cairo%20International%20Airport" target="_blank" rel="noopener">카이로 공항</a></li><li><span class="pnum h">2</span><a href="https://www.google.com/maps/search/?api=1&query=Lotus%20Pyramids%20Hotel%20Giza" target="_blank" rel="noopener">Lotus Pyramids Hotel (숙소)</a></li><li><span class="pnum">3</span><a href="https://www.google.com/maps/search/?api=1&query=Giza%20Pyramids" target="_blank" rel="noopener">기자 피라미드·스핑크스</a></li></ol><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cairo%20International%20Airport&amp;destination=Giza%20Pyramids&amp;waypoints=Lotus%20Pyramids%20Hotel%20Giza" target="_blank" rel="noopener">구글 지도에서 이 날 동선 보기</a></div></details>
+    <ol class="tl">
+      <li><div class="t num">01:00</div><div><div class="what">상하이 → 카이로 (MU223)</div><div class="meta"><span>12시간 30분</span></div></div></li>
+      <li><div class="t num">07:30</div><div><div class="what">카이로 공항 도착, 입국·도착비자</div><div class="meta"><span>공항 나오면 9시 반쯤</span></div><div class="cost"><span class="pill due" data-pay="pay-visa">도착비자 108달러 · 카드</span><span class="pill due" data-pay="pay-sim">유심 558파운드 · 현지 구매</span></div></div></li>
+      <li><div class="t num">11:00</div><div><div class="what">기자 숙소 도착, 짐 보관·점심·휴식</div><div class="meta"><span>공항 → 기자 우버 약 1시간</span><span>약 1.5만 원/대</span></div><div class="cost"><span class="pill due" data-pay="pay-h20">숙소 16.56달러 · 현금</span></div></div></li>
+      <li><div class="t num">14:00</div><div><div class="what">기자 피라미드·스핑크스 (3시간)</div><div class="ph"><a href="https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Sphinx_of_Giza_and_Pyramid_of_Cheops.jpg?width=480" onerror="this.parentNode.remove()"></a><a href="https://commons.wikimedia.org/wiki/File:Egypt.Giza.Sphinx.01.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Egypt.Giza.Sphinx.01.jpg?width=480" onerror="this.parentNode.remove()"></a></div><div class="meta"><span>도보</span><span>내부 관람 없음</span></div><div class="cost"><span class="pill ok">3인 5.5만 원 완료</span></div></div></li>
+      <li><div class="t">저녁</div><div><div class="what">피라미드 뷰 식당에서 저녁</div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d21" data-date="2026-12-21">
+    <div class="dhead"><div class="date num">12.21</div><h3>월 · 사카라·다슈르, 대박물관</h3><div class="stay">숙박: 야간버스 (카이로 → 룩소르)</div></div>
+    <div class="wx" data-d="2026-12-21" data-c="cai"><span class="we" aria-hidden="true">🌤️</span><div><b class="num">21° / 11°</b> <small>카이로·기자 · 습도 약 60%</small><div class="wear">👕 낮엔 긴팔, 사막 유적지는 그늘이 없어 모자·선크림 필수. 야간버스는 에어컨이 세니 후드티나 경량패딩을 손에 들고 타세요.</div></div></div>
+    <details class="dmap" id="map-d21"><summary>🗺 이 날 지도</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="12/21 사카라·다슈르·GEM 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M-5,-5L365,-5L365,275L-5,275ZM-5,-5L365,-5L365,275L-5,275Z"/><path class="nile" d="M312.3,-5L231,13.1L209.2,50.8L206.5,88.5L211.9,119.9L225.5,170.1L220.1,245.3L214.4,275"/><g class="scale"><line x1="20" y1="254" x2="76.3" y2="254"/><text x="20" y="249">10km</text></g><a href="https://www.google.com/maps/search/?api=1&query=Lotus%20Pyramids%20Hotel%20Giza" target="_blank" rel="noopener"><circle cx="160" cy="98.9" r="9" class="pin h"/><text x="160" y="102.5" class="pn">1</text></a><a href="https://www.google.com/maps/search/?api=1&query=Pyramid%20of%20Djoser%20Saqqara" target="_blank" rel="noopener"><circle cx="201.9" cy="169.3" r="9" class="pin"/><text x="201.9" y="172.9" class="pn">2</text></a><a href="https://www.google.com/maps/search/?api=1&query=Bent%20Pyramid%20Dahshur" target="_blank" rel="noopener"><circle cx="197.2" cy="214.6" r="9" class="pin"/><text x="197.2" y="218.2" class="pn">3</text></a><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Egyptian%20Museum" target="_blank" rel="noopener"><circle cx="183.2" cy="91.9" r="9" class="pin"/><text x="183.2" y="95.5" class="pn">4</text></a><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo" target="_blank" rel="noopener"><circle cx="210.8" cy="55.5" r="9" class="pin b"/><text x="210.8" y="59.1" class="pn">5</text></a></svg></div><ol class="mlist"><li><span class="pnum h">1</span><a href="https://www.google.com/maps/search/?api=1&query=Lotus%20Pyramids%20Hotel%20Giza" target="_blank" rel="noopener">Lotus Pyramids Hotel (숙소)</a></li><li><span class="pnum">2</span><a href="https://www.google.com/maps/search/?api=1&query=Pyramid%20of%20Djoser%20Saqqara" target="_blank" rel="noopener">사카라 (조세르 피라미드)</a></li><li><span class="pnum">3</span><a href="https://www.google.com/maps/search/?api=1&query=Bent%20Pyramid%20Dahshur" target="_blank" rel="noopener">다슈르 (굴절·붉은 피라미드)</a></li><li><span class="pnum">4</span><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Egyptian%20Museum" target="_blank" rel="noopener">이집트 대박물관 (GEM)</a></li><li><span class="pnum b">5</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo" target="_blank" rel="noopener">고버스 타흐리르 정류장 (버스)</a></li></ol><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Lotus%20Pyramids%20Hotel%20Giza&amp;destination=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo&amp;waypoints=Pyramid%20of%20Djoser%20Saqqara%7CBent%20Pyramid%20Dahshur%7CGrand%20Egyptian%20Museum" target="_blank" rel="noopener">구글 지도에서 이 날 동선 보기</a></div></details>
+    <ol class="tl">
+      <li><div class="t num">07:00</div><div><div class="what">조식, 간단한 먹을거리 포장</div><div class="meta"><span>조식을 더 빨리 먹을 수 있으면 일찍 출발</span></div></div></li>
+      <li><div class="t num">07:50</div><div><div class="what">사카라로 이동</div><div class="meta"><span>기자 → 사카라 우버 40분</span></div></div></li>
+      <li><div class="t num">08:30</div><div><div class="what">사카라 (조세르 피라미드) 2시간 반</div><div class="ph"><a href="https://commons.wikimedia.org/wiki/File:Saqqara%2C_Pyramid_of_Djoser%2C_Ancient_Egypt.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Saqqara%2C_Pyramid_of_Djoser%2C_Ancient_Egypt.jpg?width=480" onerror="this.parentNode.remove()"></a><a href="https://commons.wikimedia.org/wiki/File:Saqqara_Pyramid_Djoser.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Saqqara_Pyramid_Djoser.jpg?width=480" onerror="this.parentNode.remove()"></a></div><div class="meta"><span>플래시 챙기기</span><span>중간에 먹을 것 사 가기</span></div></div></li>
+      <li><div class="t num">11:00</div><div><div class="what">다슈르로 이동, 간단히 먹기</div><div class="meta"><span>사카라 → 다슈르 우버 20분</span></div></div></li>
+      <li><div class="t num">11:30</div><div><div class="what">굴절 피라미드·붉은 피라미드 1시간 반</div><div class="ph"><a href="https://commons.wikimedia.org/wiki/File:Bent_Pyramid.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bent_Pyramid.jpg?width=480" onerror="this.parentNode.remove()"></a><a href="https://commons.wikimedia.org/wiki/File:DahshurBentPyr.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/DahshurBentPyr.jpg?width=480" onerror="this.parentNode.remove()"></a></div><div class="meta"><span>다슈르 주차비 25파운드</span></div><div class="cost"><span class="pill due" data-pay="pay-saq">사카라·다슈르 입장료 2,400파운드 · 카드만</span><span class="pill">기사 대절 400–500파운드로 합의 (인드라이브)</span></div></div></li>
+      <li><div class="t num">13:00</div><div><div class="what">기자로 이동</div><div class="meta"><span>다슈르 → 기자 우버 1시간</span></div></div></li>
+      <li><div class="t num">14:00</div><div><div class="what">가벼운 점심, 박물관으로 이동</div><div class="meta"><span>우버 약 7천 원</span></div></div></li>
+      <li><div class="t num">15:00</div><div><div class="what">이집트 대박물관(GEM) 3시간</div><div class="cost"><span class="pill ok">3인 13.1만 원 완료</span></div></div></li>
+      <li><div class="t num">19:00</div><div><div class="what">저녁, 근처 구경</div></div></li>
+      <li><div class="t num">21:00</div><div><div class="what">짐 찾고 고버스 정류장으로</div><div class="meta"><span>우버 30–50분</span><span>약 5천 원/대</span></div></div></li>
+      <li class="bus"><div class="t num">22:00</div><div><div class="what">카이로 → 룩소르 고버스</div><div class="meta"><span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo" target="_blank" rel="noopener">출발: 고버스 타흐리르 정류장</a></span><span>약 10–11시간</span></div><div class="cost"><span class="pill ok">3인 7.4만 원 완료</span></div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d22" data-date="2026-12-22">
+    <div class="dhead"><div class="date num">12.22</div><h3>화 · 룩소르 서안</h3><div class="stay">숙박: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Grand%20Square%20Hostel%20Luxor%2C%20Luxor%2C%20Egypt" target="_blank" rel="noopener">Grand Square Hostel Luxor 📍</a></div></div>
+    <div class="wx" data-d="2026-12-22" data-c="lux"><span class="we" aria-hidden="true">☀️</span><div><b class="num">24° / 9°</b> <small>룩소르 · 습도 약 55%</small><div class="wear">👕 일교차가 큽니다. 아침엔 경량패딩, 낮엔 반팔이나 얇은 긴팔에 모자·선글라스·선크림. 왕가의 계곡은 햇빛이 강합니다.</div></div></div>
+    <details class="dmap" id="map-d22"><summary>🗺 이 날 지도</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="12/22 룩소르 서안 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M-5,-5L365,-5L365,275L-5,275ZM-5,-5L365,-5L365,275L-5,275Z"/><path class="nile" d="M182.6,-5L174.8,30.9L211.8,133.6L227.2,202.2L199.4,270.6L198.6,275"/><g class="scale"><line x1="20" y1="254" x2="81.5" y2="254"/><text x="20" y="249">2km</text></g><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Square%20Hostel%20Luxor" target="_blank" rel="noopener"><circle cx="242.6" cy="205.6" r="9" class="pin h"/><text x="242.6" y="209.2" class="pn">1</text></a><a href="https://www.google.com/maps/search/?api=1&query=Valley%20of%20the%20Kings" target="_blank" rel="noopener"><circle cx="117.4" cy="64.4" r="9" class="pin"/><text x="117.4" y="68" class="pn">2</text></a><a href="https://www.google.com/maps/search/?api=1&query=Mortuary%20Temple%20of%20Hatshepsut" target="_blank" rel="noopener"><circle cx="133.1" cy="72" r="9" class="pin"/><text x="133.1" y="75.6" class="pn">3</text></a><a href="https://www.google.com/maps/search/?api=1&query=Colossi%20of%20Memnon" target="_blank" rel="noopener"><circle cx="145.4" cy="131.6" r="9" class="pin"/><text x="145.4" y="135.2" class="pn">4</text></a><a href="https://www.google.com/maps/search/?api=1&query=Luxor%20Temple" target="_blank" rel="noopener"><circle cx="267.7" cy="203.9" r="9" class="pin"/><text x="267.7" y="207.5" class="pn">5</text></a></svg></div><ol class="mlist"><li><span class="pnum h">1</span><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Square%20Hostel%20Luxor" target="_blank" rel="noopener">Grand Square Hostel Luxor (숙소)</a></li><li><span class="pnum">2</span><a href="https://www.google.com/maps/search/?api=1&query=Valley%20of%20the%20Kings" target="_blank" rel="noopener">왕가의 계곡</a></li><li><span class="pnum">3</span><a href="https://www.google.com/maps/search/?api=1&query=Mortuary%20Temple%20of%20Hatshepsut" target="_blank" rel="noopener">하트셉수트 장제전</a></li><li><span class="pnum">4</span><a href="https://www.google.com/maps/search/?api=1&query=Colossi%20of%20Memnon" target="_blank" rel="noopener">멤논 거상</a></li><li><span class="pnum">5</span><a href="https://www.google.com/maps/search/?api=1&query=Luxor%20Temple" target="_blank" rel="noopener">룩소르 신전</a></li></ol><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Grand%20Square%20Hostel%20Luxor&amp;destination=Luxor%20Temple&amp;waypoints=Valley%20of%20the%20Kings%7CMortuary%20Temple%20of%20Hatshepsut%7CColossi%20of%20Memnon" target="_blank" rel="noopener">구글 지도에서 이 날 동선 보기</a></div></details>
+    <ol class="tl">
+      <li><div class="t num">08:00</div><div><div class="what">룩소르 도착, 숙소에 짐 보관</div><div class="meta"><span>택시 10분</span><span>약 3천 원/대</span></div><div class="cost"><span class="pill due" data-pay="pay-h22">숙소 15.30달러 · 현금</span></div></div></li>
+      <li><div class="t num">09:00</div><div><div class="what">서안 투어</div><div class="ph"><a href="https://commons.wikimedia.org/wiki/File:Valley_of_the_Kings_%28Luxor%2C_Egypt%29.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Valley_of_the_Kings_%28Luxor%2C_Egypt%29.jpg?width=480" onerror="this.parentNode.remove()"></a><a href="https://commons.wikimedia.org/wiki/File:Tempel_der_Hatschepsut_%28Deir_el-Bahari%29.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tempel_der_Hatschepsut_%28Deir_el-Bahari%29.jpg?width=480" onerror="this.parentNode.remove()"></a><a href="https://commons.wikimedia.org/wiki/File:Colossi_of_Memnon.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Colossi_of_Memnon.jpg?width=480" onerror="this.parentNode.remove()"></a></div><ul class="sublist"><li>왕가의 계곡 (2시간)</li><li>하트셉수트 장제전 (1시간)</li><li>멤논 거상 (20분)</li></ul><div class="meta"><span>기사 대절 반나절, 약 3만 원</span></div><div class="cost"><span class="pill ok">입장료 완료 (룩소르 3곳 5,370파운드)</span></div></div></li>
+      <li><div class="t num">14:00</div><div><div class="what">동안 복귀, 점심·체크인·휴식</div></div></li>
+      <li><div class="t num">18:00</div><div><div class="what">룩소르 신전 야경 (1시간 반)</div><div class="ph"><a href="https://commons.wikimedia.org/wiki/File:Luxor_Temple_R03.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Luxor_Temple_R03.jpg?width=480" onerror="this.parentNode.remove()"></a></div><div class="meta"><span>도보</span><span>바깥에서 구경</span></div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d23" data-date="2026-12-23">
+    <div class="dhead"><div class="date num">12.23</div><h3>수 · 카르낙 → 후르가다</h3><div class="stay">숙박: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Dream%20House%2C%20Sheraton%20Street%2C%20Hurghada%2C%20Egypt" target="_blank" rel="noopener">Dream House 📍</a> (결제 완료)</div></div>
+    <div class="wx" data-d="2026-12-23" data-c="hrg"><span class="we" aria-hidden="true">☀️</span><div><b class="num">24° / 9° → 23° / 15°</b> <small>룩소르 → 후르가다 · 습도 약 50%</small><div class="wear">👕 낮엔 반팔·얇은 긴팔, 버스 안과 저녁엔 얇은 겉옷. 후르가다는 밤에도 덜 춥습니다.</div></div></div>
+    <details class="dmap" id="map-d23"><summary>🗺 이 날 지도</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="12/23 카르낙 → 후르가다 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M365,50.3L364.9,50.2L352.3,23.4L333.3,-3.6L330.9,-5L365,-5ZM272.4,-5L271.5,-1.9L265,9.4L257.3,20.6L243.3,14.8L220.8,-4.7L220.6,-5L272.4,-5ZM190.2,-5L200,1.8L204,8.6L204.9,26.2L204.3,34.7L212.9,50.3L216,58.4L224.2,64.9L227.9,72.3L231.4,84.3L236.5,119.8L243.9,128.4L265.8,174.8L284.6,204.1L293.7,226L307.4,252.4L317.9,275L-5,275L-5,-5Z"/><path class="border" d=""/><path class="nile" d="M-5,19.9L16.9,72.7L57.2,127.6L138.6,162.9L130.7,199L131.7,201.6L132.1,203.4L131.4,205.1L125.2,238.4L134.8,275"/><g class="scale"><line x1="20" y1="254" x2="98.5" y2="254"/><text x="20" y="249">100km</text></g><a href="https://www.google.com/maps/search/?api=1&query=Karnak%20Temple" target="_blank" rel="noopener"><circle cx="133.7" cy="201.7" r="9" class="pin"/><text x="133.7" y="205.29999999999998" class="pn">1</text></a><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Square%20Hostel%20Luxor" target="_blank" rel="noopener"><circle cx="166.5" cy="203.5" r="9" class="pin h"/><text x="166.5" y="207.1" class="pn">2</text></a><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Luxor%20Ramsis%20Street" target="_blank" rel="noopener"><circle cx="183.7" cy="203.3" r="9" class="pin b"/><text x="183.7" y="206.9" class="pn">3</text></a><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar" target="_blank" rel="noopener"><circle cx="226.6" cy="67.5" r="9" class="pin b"/><text x="226.6" y="71.1" class="pn">4</text></a><a href="https://www.google.com/maps/search/?api=1&query=Dream%20House%20Sheraton%20Street%20Hurghada" target="_blank" rel="noopener"><circle cx="244.5" cy="68.5" r="9" class="pin h"/><text x="244.5" y="72.1" class="pn">5</text></a></svg></div><ol class="mlist"><li><span class="pnum">1</span><a href="https://www.google.com/maps/search/?api=1&query=Karnak%20Temple" target="_blank" rel="noopener">카르낙 신전</a></li><li><span class="pnum h">2</span><a href="https://www.google.com/maps/search/?api=1&query=Grand%20Square%20Hostel%20Luxor" target="_blank" rel="noopener">Grand Square Hostel Luxor (숙소)</a></li><li><span class="pnum b">3</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Luxor%20Ramsis%20Street" target="_blank" rel="noopener">고버스 룩소르 정류장 (버스)</a></li><li><span class="pnum b">4</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar" target="_blank" rel="noopener">고버스 후르가다 정류장 (버스)</a></li><li><span class="pnum h">5</span><a href="https://www.google.com/maps/search/?api=1&query=Dream%20House%20Sheraton%20Street%20Hurghada" target="_blank" rel="noopener">Dream House (숙소)</a></li></ol><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Karnak%20Temple&amp;destination=Dream%20House%20Sheraton%20Street%20Hurghada&amp;waypoints=Grand%20Square%20Hostel%20Luxor%7CGo%20Bus%20Luxor%20Ramsis%20Street%7CGo%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar" target="_blank" rel="noopener">구글 지도에서 이 날 동선 보기</a></div></details>
+    <ol class="tl">
+      <li><div class="t num">08:00</div><div><div class="what">카르낙 신전 (2–3시간)</div><div class="ph"><a href="https://commons.wikimedia.org/wiki/File:Karnak_Temples.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Karnak_Temples.jpg?width=480" onerror="this.parentNode.remove()"></a><a href="https://commons.wikimedia.org/wiki/File:Luxor%2C_Egypt%2C_Karnak.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Luxor%2C_Egypt%2C_Karnak.jpg?width=480" onerror="this.parentNode.remove()"></a></div><div class="meta"><span>택시 10분, 왕복 약 7천 원</span></div><div class="cost"><span class="pill ok">입장료 완료</span></div></div></li>
+      <li><div class="t num">11:30</div><div><div class="what">점심, 체크아웃</div></div></li>
+      <li class="bus"><div class="t num">14:30</div><div><div class="what">룩소르 → 후르가다 고버스</div><div class="meta"><span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Go%20Bus%20Luxor%20Ramsis%20Street" target="_blank" rel="noopener">출발: 고버스 룩소르 정류장 (기차역 옆)</a></span><span>약 4–5시간</span></div><div class="cost"><span class="pill ok">3인 3만 원 완료</span></div></div></li>
+      <li><div class="t num">18:30</div><div><div class="what">후르가다 도착, 숙소로 이동</div><div class="meta"><span>택시 15분</span><span>약 3–5천 원/대</span></div></div></li>
+      <li><div class="t num">19:00</div><div><div class="what">해변가에서 저녁</div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d24" data-date="2026-12-24">
+    <div class="dhead"><div class="date num">12.24</div><h3>목 · 기프툰섬 스노클링</h3><div class="stay">숙박: 야간버스 + <a class="map" href="https://www.google.com/maps/search/?api=1&query=Wake%20UP%20Cairo%20Hostel%2C%2033%20A%20Ramsis%20St%2C%20Downtown%2C%20Cairo%2C%20Egypt" target="_blank" rel="noopener">Wake UP Cairo Hostel 📍</a> (결제 완료)</div></div>
+    <div class="wx" data-d="2026-12-24" data-c="hrg"><span class="we" aria-hidden="true">☀️</span><div><b class="num">23° / 15°</b> <small>후르가다 · 습도 약 50% · 바닷물 약 24°</small><div class="wear">👕 수영복·래시가드·아쿠아슈즈. 보트 위는 바람이 차서 바람막이와 수건을 챙기세요. 야간버스용 겉옷도 따로 두세요.</div></div></div>
+    <details class="dmap" id="map-d24"><summary>🗺 이 날 지도</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="12/24 후르가다 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M-5,-4.5L23.2,7.9L56.4,36L83,71.1L89.7,92.1L83,172.8L76.4,179.9L63.1,190.4L56.4,200.9L56.4,211.4L69.7,229L69.7,243L69.7,275L-5,275ZM-5,-5L365,-5L365,275L-5,275Z"/><path class="nile" d=""/><g class="scale"><line x1="20" y1="254" x2="113.3" y2="254"/><text x="20" y="249">5km</text></g><a href="https://www.google.com/maps/search/?api=1&query=Dream%20House%20Sheraton%20Street%20Hurghada" target="_blank" rel="noopener"><circle cx="93.1" cy="103" r="9" class="pin h"/><text x="93.1" y="106.6" class="pn">1</text></a><a href="https://www.google.com/maps/search/?api=1&query=Giftun%20Island%20Hurghada" target="_blank" rel="noopener"><circle cx="289" cy="190.3" r="9" class="pin"/><text x="289" y="193.9" class="pn">2</text></a><a href="https://www.google.com/maps/search/?api=1&query=Hurghada%20Marina" target="_blank" rel="noopener"><circle cx="123.4" cy="98.9" r="9" class="pin"/><text x="123.4" y="102.5" class="pn">3</text></a><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar" target="_blank" rel="noopener"><circle cx="71" cy="79.7" r="9" class="pin b"/><text x="71" y="83.3" class="pn">4</text></a></svg></div><ol class="mlist"><li><span class="pnum h">1</span><a href="https://www.google.com/maps/search/?api=1&query=Dream%20House%20Sheraton%20Street%20Hurghada" target="_blank" rel="noopener">Dream House (숙소)</a></li><li><span class="pnum">2</span><a href="https://www.google.com/maps/search/?api=1&query=Giftun%20Island%20Hurghada" target="_blank" rel="noopener">기프툰섬</a></li><li><span class="pnum">3</span><a href="https://www.google.com/maps/search/?api=1&query=Hurghada%20Marina" target="_blank" rel="noopener">후르가다 마리나</a></li><li><span class="pnum b">4</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar" target="_blank" rel="noopener">고버스 후르가다 정류장 (버스)</a></li></ol><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Dream%20House%20Sheraton%20Street%20Hurghada&amp;destination=Go%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar&amp;waypoints=Giftun%20Island%20Hurghada%7CHurghada%20Marina" target="_blank" rel="noopener">구글 지도에서 이 날 동선 보기</a></div></details>
+    <ol class="tl">
+      <li><div class="t num">08:00</div><div><div class="what">기프툰섬 스노클링 보트 투어 (점심 포함, 6–7시간)</div><div class="meta"><span>호텔 픽업</span><span>16–17시쯤 숙소 복귀</span></div><div class="cost"><span class="pill ok">선결제 30,246원 완료</span><span class="pill due" data-pay="pay-hrg">현장 30유로 → 36.08달러 · 현금</span></div></div></li>
+      <li><div class="t num">15:00</div><div><div class="what">숙소 복귀, 샤워·짐 정리</div><div class="meta"><span>레이트 체크아웃 요청</span></div></div></li>
+      <li><div class="t num">17:00</div><div><div class="what">마리나 산책, 저녁</div></div></li>
+      <li class="bus"><div class="t num">20:00</div><div><div class="what">후르가다 → 카이로 고버스</div><div class="meta"><span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Go%20Bus%20Hurghada%20El%20Nasr%20Road%20El%20Dahar" target="_blank" rel="noopener">출발: 고버스 후르가다 정류장 (엘나스르 거리)</a></span><span>약 6–7시간</span></div><div class="cost"><span class="pill ok">3인 6.3만 원 완료</span></div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d25" data-date="2026-12-25">
+    <div class="dhead"><div class="date num">12.25</div><h3>금 · 카이로 시내</h3><div class="stay">숙박: <a class="map" href="https://www.google.com/maps/search/?api=1&query=Castle%20hotel%2C%2053%20Noubar%20street%2C%20Abdeen%2C%20Cairo%2C%20Egypt" target="_blank" rel="noopener">Castle Hotel 📍</a> (결제 완료)</div></div>
+    <div class="wx" data-d="2026-12-25" data-c="cai"><span class="we" aria-hidden="true">🌤️</span><div><b class="num">21° / 11°</b> <small>카이로 · 습도 약 60%</small><div class="wear">👕 모스크에 들어가니 긴바지와 어깨를 덮는 옷을 입고, 여성은 머리를 가릴 스카프를 챙기세요. 아침저녁엔 겉옷.</div></div></div>
+    <details class="dmap" id="map-d25"><summary>🗺 이 날 지도</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="12/25 카이로 시내 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M-5,-5L365,-5L365,275L-5,275ZM-5,-5L365,-5L365,275L-5,275Z"/><path class="nile" d="M140.7,-5L107.9,51.7L91.8,275"/><g class="scale"><line x1="20" y1="254" x2="104.7" y2="254"/><text x="20" y="249">2km</text></g><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo" target="_blank" rel="noopener"><circle cx="120.2" cy="87.1" r="9" class="pin b"/><text x="120.2" y="90.69999999999999" class="pn">1</text></a><a href="https://www.google.com/maps/search/?api=1&query=Wake%20UP%20Cairo%20Hostel" target="_blank" rel="noopener"><circle cx="165.1" cy="70.6" r="9" class="pin h"/><text x="165.1" y="74.19999999999999" class="pn">2</text></a><a href="https://www.google.com/maps/search/?api=1&query=Castle%20hotel%2053%20Noubar%20street%20Cairo" target="_blank" rel="noopener"><circle cx="165.1" cy="131.9" r="9" class="pin h"/><text x="165.1" y="135.5" class="pn">3</text></a><a href="https://www.google.com/maps/search/?api=1&query=Citadel%20of%20Saladin%20Cairo" target="_blank" rel="noopener"><circle cx="230" cy="199.4" r="9" class="pin"/><text x="230" y="203" class="pn">4</text></a><a href="https://www.google.com/maps/search/?api=1&query=Khan%20el-Khalili" target="_blank" rel="noopener"><circle cx="239.8" cy="109.8" r="9" class="pin"/><text x="239.8" y="113.39999999999999" class="pn">5</text></a></svg></div><ol class="mlist"><li><span class="pnum b">1</span><a href="https://www.google.com/maps/search/?api=1&query=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo" target="_blank" rel="noopener">고버스 타흐리르 정류장 (버스)</a></li><li><span class="pnum h">2</span><a href="https://www.google.com/maps/search/?api=1&query=Wake%20UP%20Cairo%20Hostel" target="_blank" rel="noopener">Wake UP Cairo Hostel (숙소)</a></li><li><span class="pnum h">3</span><a href="https://www.google.com/maps/search/?api=1&query=Castle%20hotel%2053%20Noubar%20street%20Cairo" target="_blank" rel="noopener">Castle Hotel (숙소)</a></li><li><span class="pnum">4</span><a href="https://www.google.com/maps/search/?api=1&query=Citadel%20of%20Saladin%20Cairo" target="_blank" rel="noopener">시타델·무함마드 알리 모스크</a></li><li><span class="pnum">5</span><a href="https://www.google.com/maps/search/?api=1&query=Khan%20el-Khalili" target="_blank" rel="noopener">칸 엘칼릴리 시장</a></li></ol><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo&amp;destination=Khan%20el-Khalili&amp;waypoints=Wake%20UP%20Cairo%20Hostel%7CCastle%20hotel%2053%20Noubar%20street%20Cairo%7CCitadel%20of%20Saladin%20Cairo" target="_blank" rel="noopener">구글 지도에서 이 날 동선 보기</a></div></details>
+    <ol class="tl">
+      <li><div class="t num">03:00</div><div><div class="what">카이로 도착, 숙소로 이동·휴식</div><div class="meta"><span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Go%20Bus%20Tahrir%20Abdel%20Moneim%20Riad%20Cairo" target="_blank" rel="noopener">도착: 고버스 타흐리르 정류장</a></span><span>우버</span><span>약 5천 원/대</span></div></div></li>
+      <li><div class="t num">11:00</div><div><div class="what">시타델·무함마드 알리 모스크 (2시간)</div><div class="ph"><a href="https://commons.wikimedia.org/wiki/File:Muhammad_Ali_Mosque_1.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad_Ali_Mosque_1.jpg?width=480" onerror="this.parentNode.remove()"></a><a href="https://commons.wikimedia.org/wiki/File:Cairo%2C_Cairo_Citadel%2C_Muhammad_Ali_Mosque%2C_Egypt.jpg" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cairo%2C_Cairo_Citadel%2C_Muhammad_Ali_Mosque%2C_Egypt.jpg?width=480" onerror="this.parentNode.remove()"></a></div><div class="meta"><span>우버 약 3–5천 원/대</span></div><div class="cost"><span class="pill">입장 약 1.5만 원 · 생활비에서</span></div></div></li>
+      <li><div class="t num">14:00</div><div><div class="what">점심</div></div></li>
+      <li><div class="t num">15:30</div><div><div class="what">칸 엘칼릴리 시장 (2–3시간)</div><div class="meta"><span>우버 10분</span><span>무료</span><span>17시 전에 가야 덜 붐빔</span></div></div></li>
+      <li><div class="t num">19:00</div><div><div class="what">저녁, 숙소 복귀</div><div class="meta"><span>동생은 클럽</span></div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d26" data-date="2026-12-26">
+    <div class="dhead"><div class="date num">12.26</div><h3>토 · 출국</h3><div class="stay">숙박: 기내 (상하이 경유)</div></div>
+    <div class="wx" data-d="2026-12-26" data-c="cai"><span class="we" aria-hidden="true">🌤️</span><div><b class="num">21° / 11°</b> <small>카이로 · 습도 약 60%</small><div class="wear">👕 이동하기 편한 차림에 겉옷. 한국 도착에 대비해 두꺼운 외투는 기내 가방에 넣어 두세요.</div></div></div>
+    <details class="dmap" id="map-d26"><summary>🗺 이 날 지도</summary><div class="dmapin"><div class="mapbox"><svg viewBox="0 0 360 270" role="img" aria-label="12/26 출국 지도"><rect width="360" height="270" class="sea"/><path class="land" d="M-5,-5L365,-5L365,275L-5,275ZM-5,-5L365,-5L365,275L-5,275Z"/><path class="nile" d="M365,23.6L110.7,80.1L60,167.9L53.7,255.6L57.1,275"/><g class="scale"><line x1="20" y1="254" x2="85.6" y2="254"/><text x="20" y="249">5km</text></g><a href="https://www.google.com/maps/search/?api=1&query=Castle%20hotel%2053%20Noubar%20street%20Cairo" target="_blank" rel="noopener"><circle cx="77.8" cy="192.7" r="9" class="pin h"/><text x="77.8" y="196.29999999999998" class="pn">1</text></a><a href="https://www.google.com/maps/search/?api=1&query=Cairo%20International%20Airport" target="_blank" rel="noopener"><circle cx="282.2" cy="77.3" r="9" class="pin"/><text x="282.2" y="80.89999999999999" class="pn">2</text></a></svg></div><ol class="mlist"><li><span class="pnum h">1</span><a href="https://www.google.com/maps/search/?api=1&query=Castle%20hotel%2053%20Noubar%20street%20Cairo" target="_blank" rel="noopener">Castle Hotel (숙소)</a></li><li><span class="pnum">2</span><a href="https://www.google.com/maps/search/?api=1&query=Cairo%20International%20Airport" target="_blank" rel="noopener">카이로 공항</a></li></ol><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Castle%20hotel%2053%20Noubar%20street%20Cairo&amp;destination=Cairo%20International%20Airport" target="_blank" rel="noopener">구글 지도에서 이 날 동선 보기</a></div></details>
+    <ol class="tl">
+      <li><div class="t num">09:30</div><div><div class="what">카이로 공항으로 이동</div><div class="meta"><span>우버 약 40분</span><span>약 5천–1만 원/대</span></div></div></li>
+      <li><div class="t num">13:00</div><div><div class="what">카이로 → 상하이 푸동 (MU224)</div><div class="meta"><span>10시간 50분</span></div></div></li>
+    </ol>
+  </article>
+
+  <article class="day" id="d27" data-date="2026-12-27">
+    <div class="dhead"><div class="date num">12.27</div><h3>일 · 귀국</h3><div class="stay">인천 도착</div></div>
+    <div class="wx" data-d="2026-12-27" data-c="inc"><span class="we" aria-hidden="true">🥶</span><div><b class="num">3° / -5°</b> <small>인천</small><div class="wear">👕 도착 전에 기내에서 패딩을 꺼내 입으세요.</div></div></div>
+    <ol class="tl">
+      <li><div class="t num">05:50</div><div><div class="what">상하이 푸동 도착, 환승</div><div class="meta"><span>대기 2시간 50분</span></div></div></li>
+      <li><div class="t num">08:40</div><div><div class="what">상하이 → 인천 (MU5041)</div><div class="meta"><span>11:55 인천 도착</span></div></div></li>
+    </ol>
+  </article>
+</section>
+
+<style>
+.dmap{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.dmap>summary{cursor:pointer;padding:9px 12px;font-size:14px;font-weight:700;color:var(--lapis);list-style:none}
+.dmap>summary::-webkit-details-marker{display:none}
+.dmap>summary::after{content:" ▾";color:var(--muted)}
+.dmap[open]>summary::after{content:" ▴"}
+.dmapin{padding:0 12px 12px}
+.ph{display:flex;gap:6px;margin:6px 0 4px;overflow-x:auto}.ph a{flex:0 0 auto}.ph img{display:block;height:84px;width:auto;max-width:150px;object-fit:cover;border-radius:8px;background:var(--line)}
+.wx{display:flex;gap:10px;align-items:flex-start;margin:8px 14px 0;padding:8px 12px;background:#f0f7ff;border:1px solid #dbe7f5;border-radius:12px;font-size:14px}
+.wx .we{font-size:26px;line-height:1}.wx small{color:var(--muted);font-size:12px}
+.wear{font-size:12.5px;color:var(--ink);margin-top:3px;line-height:1.5}
+.wx.live small{color:var(--ok,#1a7f37)}
+.wxrow{display:grid;grid-template-columns:24px 1fr auto;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.wxrow small{grid-column:2/4;color:var(--muted);font-size:12px}
+.wxall p.wear{margin:8px 0 0}
+.day>.dmap{margin:8px 14px 4px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.mtabs button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mtabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.mapbox svg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mapbox .sea{fill:#cfe3ee}.mapbox .land{fill:#efe3c8;stroke:#c9b48a;stroke-width:.6}
+.mapbox .border{fill:none;stroke:#9a8a6a;stroke-width:.7;stroke-dasharray:3 2}
+.mapbox .nile{fill:none;stroke:#5aa0c8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mapbox .pin{fill:#c2410c;stroke:#fff;stroke-width:2}.mapbox .pin.h{fill:#1e40af}.mapbox .pin.b{fill:#7c3aed}
+.mapbox .pn{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle;pointer-events:none}
+.mapbox .scale line{stroke:#333;stroke-width:2}.mapbox .scale text{font-size:10px;fill:#333}
+.mlist{list-style:none;padding:0;margin:10px 0 0}.mlist li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.mlist a{color:var(--ink);font-weight:600}
+.pnum{flex:0 0 22px;height:22px;border-radius:50%;background:#c2410c;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}.pnum.h{background:#1e40af}.pnum.b{background:#7c3aed}
+.mbtn{display:block;text-align:center;margin-top:12px;padding:11px;border-radius:10px;background:var(--lapis);color:#fff;font-weight:700;text-decoration:none}
+.mapbox .city{font-size:13px;font-weight:700;fill:#7c2d12;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.mlist li.mcity{font-weight:800;color:var(--muted);font-size:13px;padding-top:12px;border-bottom:0}
+.daymap{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--lapis)}
+</style>
+
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile .k{font-size:12.5px;color:var(--muted)}
+.tile .v{font-size:21px;font-weight:700;margin-top:2px}
+.tile .w{font-size:12.5px;color:var(--muted)}
+.tile.cash{border-top:3px solid var(--ok)}.tile.card2{border-top:3px solid var(--lapis)}.tile.egp{border-top:3px solid var(--gold)}.tile.res{border-top:3px solid var(--muted)}
+.split{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.split:last-child{border-bottom:0}
+.split .r{font-weight:600;text-align:right;white-space:nowrap}
+.split small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.req{list-style:none;padding:0;margin:6px 0 0;font-size:12px;color:var(--ink)}
+.req li{padding:2px 0}.req li.done{color:var(--muted);text-decoration:line-through}
+.req li::before{content:"☐ ";color:var(--muted)}.req li.done::before{content:"☑ ";text-decoration:none}
+.spf{display:grid;gap:8px;margin:12px 0 6px}
+.spf label{display:grid;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.spf input,.spf select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.spr{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+.spf .mbtn{border:0;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.splist{list-style:none;padding:0;margin:4px 0 0}
+.spb{display:flex;gap:8px}.spcancel{flex:0 0 auto;font:inherit;font-weight:700;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.spf.editing{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
+.splist li.editing{background:var(--gold-soft)}
+.splist li{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.splist .sw small{display:block;color:var(--muted);font-size:12px}
+.splist .sa{text-align:right;font-weight:700}.splist .sa small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.splist button{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;font-size:16px;color:var(--muted);cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok);flex:0 0 auto}
+.chk .x{flex:1}.chk .x small{display:block;color:var(--muted);font-size:12.5px}
+.chk .amt{font-weight:700;white-space:nowrap}
+.krw{color:var(--muted);font-size:.8em;font-weight:400;margin-left:3px;white-space:nowrap}
+.pill.paid::after{content:" ✓ 냄"}
+.chk input:checked~.x,.chk input:checked~.amt{opacity:.5;text-decoration:line-through}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+details{border-top:1px solid var(--line);margin-top:6px}
+summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding-top:8px}
+</style>
+<section id="money">
+  <h2>경비</h2>
+  <p class="lead">경비 시트 기준(12월 11일). 환율 1달러 1,347원, 1달러 46.8파운드로 계산했습니다.</p>
+
+  <div class="tiles num">
+    <div class="tile cash"><div class="k">달러 현금 · 남은 돈</div><div class="v" id="tvCash">330달러</div><div class="w" id="twCash">필수 67.94 · 생활비 262.06</div><ul class="req" id="rqCash"></ul></div>
+    <div class="tile card2"><div class="k">카드 (도착비자) · 낼 돈</div><div class="v" id="tvCard">108달러</div><div class="w" id="twCard">330달러와 별도</div><ul class="req" id="rqCard"></ul></div>
+    <div class="tile egp"><div class="k">트래블월렛 파운드 · 남은 돈</div><div class="v" id="tvEgp">11,315파운드</div><div class="w" id="twEgp">필수 2,958 · 생활비 8,357</div><ul class="req" id="rqEgp"></ul></div>
+    <div class="tile res"><div class="k">예비금 (카드) · 남은 돈</div><div class="v" id="tvRes">200,000원</div><div class="w" id="twRes">안 쓰면 그대로</div></div>
+  </div>
+
+  <div class="card num" id="spendCard">
+    <h3>생활비 쓴 돈 기록</h3>
+    <div class="split"><span>달러 현금 생활비 남음<small>식비·교통·팁, 현지에서 파운드로 환전</small></span><span class="r" id="slCash">262.06달러</span></div>
+    <div class="split"><span>트래블월렛 파운드 생활비 남음<small>ATM 인출·카드 결제</small></span><span class="r" id="slEgp">8,357파운드</span></div>
+    <form id="spForm" class="spf" autocomplete="off">
+      <label>무엇을 샀나요<input id="spWhat" maxlength="60" placeholder="예: 점심 코샤리 3인분" required></label>
+      <div class="spr">
+        <label>금액<input id="spAmt" type="number" inputmode="decimal" step="any" min="0.01" required></label>
+        <label>통화·결제<select id="spCur"><option value="파운드">파운드 (트래블월렛)</option><option value="달러">달러 (현금)</option><option value="원">원 (예비금 카드)</option></select></label>
+      </div>
+      <label>날짜·시각<input id="spWhen" type="datetime-local" required></label>
+      <div class="spb"><button type="submit" class="mbtn" id="spSubmit">기록하기</button><button type="button" class="spcancel" id="spCancel" hidden>취소</button></div>
+    </form>
+    <p class="note" id="spNote">기록은 이 휴대폰에만 저장됩니다.</p>
+    <ol class="splist" id="spList"></ol>
+  </div>
+
+  <div class="card">
+    <h3>꼭 내야 하는 돈</h3>
+    <p class="note" style="margin:0 0 4px">낸 것을 체크하세요. <span id="syncNote">체크는 이 휴대폰에만 저장됩니다.</span></p>
+    <label class="chk"><input type="checkbox" data-k="pay-visa"><span class="x">도착비자 3인<small>12/20 공항 · 카드 · 출발 2일 전 온라인 신청</small></span><span class="amt num">108.00달러</span></label>
+    <label class="chk"><input type="checkbox" data-k="pay-sim"><span class="x">유심<small>12/20 · 현지 구매</small></span><span class="amt num">558파운드</span></label>
+    <label class="chk"><input type="checkbox" data-k="pay-h20"><span class="x">기자 숙소 (12/20)<small>달러 현금</small></span><span class="amt num">16.56달러</span></label>
+    <label class="chk"><input type="checkbox" data-k="pay-saq"><span class="x">사카라·다슈르 입장료<small>12/21 · 카드만 가능</small></span><span class="amt num">2,400파운드</span></label>
+    <label class="chk"><input type="checkbox" data-k="pay-h22"><span class="x">룩소르 숙소 (12/22)<small>달러 현금</small></span><span class="amt num">15.30달러</span></label>
+    <label class="chk"><input type="checkbox" data-k="pay-hrg"><span class="x">후르가다 투어 현장 결제<small>12/24 · 30유로를 달러 현금으로 (금액 업체에 확인)</small></span><span class="amt num">36.08달러</span></label>
+  </div>
+
+
+  <div class="card num">
+    <h3>전체 예산</h3>
+    <div class="split"><span>결제 완료</span><span class="r">3,584,347원</span></div>
+    <div class="split"><span>남은 결제 + 생활비</span><span class="r">915,653원</span></div>
+    <div class="tot"><span>합계 (예비금 제외)</span><span>4,500,000원</span></div>
+    <div class="tot" style="color:var(--muted);font-weight:600"><span>예비금 포함</span><span>4,700,000원</span></div>
+    <details>
+      <summary>사전 결제 완료된 항목 보기</summary>
+      <div class="split"><span>항공편 3인 (중국동방항공)</span><span class="r">2,940,000원</span></div>
+      <div class="split"><span>고버스 3구간</span><span class="r">170,000원</span></div>
+      <div class="split"><span>룩소르 관광지 3곳<small>5,370파운드</small></span><span class="r">154,560원</span></div>
+      <div class="split"><span>이집트 대박물관 (GEM)</span><span class="r">131,000원</span></div>
+      <div class="split"><span>기자 피라미드</span><span class="r">55,000원</span></div>
+      <div class="split"><span>숙소 12/23 후르가다</span><span class="r">38,711원</span></div>
+      <div class="split"><span>후르가다 투어 선결제</span><span class="r">30,246원</span></div>
+      <div class="split"><span>숙소 12/25 카이로</span><span class="r">26,027원</span></div>
+      <div class="split"><span>숙소 12/24 임시숙소</span><span class="r">25,803원</span></div>
+      <div class="split"><span>여행자보험 3인</span><span class="r">13,000원</span></div>
+    </details>
+  </div>
+</section>
+
+<style>
+.calc label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.calc .row{display:flex;gap:8px}
+.calc input,.calc select{font:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.calc input{flex:1}
+.out{margin-top:12px;display:grid;gap:6px}
+.out div{display:flex;justify-content:space-between;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px}
+.out b{font-size:18px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rates input{width:100%;font-size:15px;padding:8px 10px}
+</style>
+<section id="calc">
+  <h2>환율 계산</h2>
+  <p class="lead">가격표를 보고 바로 원화로 바꿔 보세요.</p>
+  <div class="card calc num">
+    <label for="amt">금액</label>
+    <div class="row">
+      <input id="amt" type="number" inputmode="decimal" value="100" min="0" step="any">
+      <select id="cur" aria-label="통화"><option value="EGP" selected>파운드</option><option value="USD">달러</option><option value="KRW">원</option></select>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><span>원화</span><b id="oKRW">2,878원</b></div>
+      <div><span>달러</span><b id="oUSD">2.14달러</b></div>
+      <div><span>이집트 파운드</span><b id="oEGP">100파운드</b></div>
+    </div>
+    <div class="rates">
+      <div><label for="rUSD">1달러 = 원</label><input id="rUSD" type="number" inputmode="decimal" value="1347" step="any"></div>
+      <div><label for="rEGP">1달러 = 파운드</label><input id="rEGP" type="number" inputmode="decimal" value="46.8" step="any"></div>
+    </div>
+    <p class="note">지금 환율은 아래 버튼으로 확인하고, 다르면 위 두 칸을 고치세요. 고친 값은 이 휴대폰에 저장됩니다.</p>
+    <div class="live">
+      <a href="https://www.google.com/finance/quote/USD-KRW" target="_blank" rel="noopener">달러→원 지금 환율</a>
+      <a href="https://www.google.com/finance/quote/USD-EGP" target="_blank" rel="noopener">달러→파운드 지금 환율</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.c{white-space:nowrap;font-weight:600;color:var(--lapis)}
+a.map{color:var(--lapis);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.live a{text-decoration:none;font-size:13px;font-weight:600;text-align:center;padding:9px 6px;border-radius:9px;border:1px solid var(--line);background:var(--lapis-soft)}
+</style>
+<section id="flights">
+  <h2>항공·숙소</h2>
+  <div class="card">
+    <h3>항공편 (중국동방항공)</h3>
+    <div class="tbl"><table class="num">
+      <thead><tr><th>구간</th><th>편명</th><th>일시</th></tr></thead>
+      <tbody>
+        <tr><td>인천 → 상하이</td><td class="c">MU5012</td><td>12/19(토) 16:10 → 17:20<br><small style="color:var(--muted)">2시간 10분, 인천 제1터미널</small></td></tr>
+        <tr><td>상하이 → 카이로</td><td class="c">MU223</td><td>12/20(일) 01:00 → 07:30<br><small style="color:var(--muted)">12시간 30분, 경유 대기 7시간 40분</small></td></tr>
+        <tr><td>카이로 → 상하이</td><td class="c">MU224</td><td>12/26(토) 13:00 → 12/27 05:50<br><small style="color:var(--muted)">10시간 50분</small></td></tr>
+        <tr><td>상하이 → 인천</td><td class="c">MU5041</td><td>12/27(일) 08:40 → 11:55<br><small style="color:var(--muted)">2시간 15분, 경유 대기 2시간 50분</small></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">지연 여부와 게이트는 아래에서 편명을 눌러 확인하세요. 게이트는 보통 출발 1–2시간 전에 나옵니다.</p>
+    <div class="live">
+      <a href="https://www.flightradar24.com/data/flights/mu5012" target="_blank" rel="noopener">MU5012 실시간</a>
+      <a href="https://www.flightradar24.com/data/flights/mu223" target="_blank" rel="noopener">MU223 실시간</a>
+      <a href="https://www.flightradar24.com/data/flights/mu224" target="_blank" rel="noopener">MU224 실시간</a>
+      <a href="https://www.flightradar24.com/data/flights/mu5041" target="_blank" rel="noopener">MU5041 실시간</a>
+      <a href="https://www.flightaware.com/live/flight/CES5012" target="_blank" rel="noopener">MU5012 게이트 (FlightAware)</a>
+      <a href="https://www.flightaware.com/live/flight/CES223" target="_blank" rel="noopener">MU223 게이트 (FlightAware)</a>
+      <a href="https://www.flightaware.com/live/flight/CES224" target="_blank" rel="noopener">MU224 게이트 (FlightAware)</a>
+      <a href="https://www.flightaware.com/live/flight/CES5041" target="_blank" rel="noopener">MU5041 게이트 (FlightAware)</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>숙박 (5박 + 야간버스 2박)</h3>
+    <p class="note">숙소 이름을 누르면 구글 지도가 열립니다.</p>
+    <div class="tbl"><table class="num">
+      <thead><tr><th>날짜</th><th>숙소</th><th>결제</th></tr></thead>
+      <tbody>
+        <tr><td class="c">12/19</td><td>기내 (상하이 경유)</td><td>–</td></tr>
+        <tr><td class="c">12/20</td><td><a class="map" href="https://www.google.com/maps/search/?api=1&query=Lotus%20Pyramids%20Hotel%2C%20Al%20Haram%2C%20Giza%2C%20Egypt" target="_blank" rel="noopener">Lotus Pyramids Hotel 📍</a><br><small style="color:var(--muted)">기자 · 체크인 13:00 / 체크아웃 12/21 12:00<br>컴포트 트리플룸, 조식 포함</small></td><td><span class="pill due" data-pay="pay-h20">16.56달러 현금</span></td></tr>
+        <tr><td class="c">12/21</td><td>야간버스 (카이로 → 룩소르)</td><td><span class="pill ok">완료</span></td></tr>
+        <tr><td class="c">12/22</td><td><a class="map" href="https://www.google.com/maps/search/?api=1&query=Grand%20Square%20Hostel%20Luxor%2C%20Luxor%2C%20Egypt" target="_blank" rel="noopener">Grand Square Hostel Luxor 📍</a><br><small style="color:var(--muted)">룩소르 · 체크인 12:00 / 체크아웃 12/23 12:00<br>공용욕실 트리플룸, 조식 포함</small></td><td><span class="pill due" data-pay="pay-h22">15.30달러 현금</span></td></tr>
+        <tr><td class="c">12/23</td><td><a class="map" href="https://www.google.com/maps/search/?api=1&query=Dream%20House%2C%20Sheraton%20Street%2C%20Hurghada%2C%20Egypt" target="_blank" rel="noopener">Dream House 📍</a><br><small style="color:var(--muted)">후르가다 셰라톤 거리, 마리나 앞 3층 · 체크인 13:00 / 체크아웃 12/24 13:00<br>2베드룸 아파트, 도착 18–19시로 전달됨, 환불 불가</small></td><td><span class="pill ok">완료</span></td></tr>
+        <tr><td class="c">12/24</td><td><a class="map" href="https://www.google.com/maps/search/?api=1&query=Wake%20UP%20Cairo%20Hostel%2C%2033%20A%20Ramsis%20St%2C%20Downtown%2C%20Cairo%2C%20Egypt" target="_blank" rel="noopener">Wake UP Cairo Hostel 📍</a><br><small style="color:var(--muted)">카이로 다운타운 람세스 거리 · 체크인 12:00 / 체크아웃 12/25 11:00<br>공용욕실 트리플룸, 조식 포함 · 숙소 전화 +20 2 2773 5086</small></td><td><span class="pill ok">완료</span></td></tr>
+        <tr><td class="c">12/25</td><td><a class="map" href="https://www.google.com/maps/search/?api=1&query=Castle%20hotel%2C%2053%20Noubar%20street%2C%20Abdeen%2C%20Cairo%2C%20Egypt" target="_blank" rel="noopener">Castle Hotel 📍</a><br><small style="color:var(--muted)">카이로 압딘, 누바르 거리 53 · 체크인 12:00 / 체크아웃 12/26 00:00<br>트리플룸, 조식 포함</small></td><td><span class="pill ok">완료</span></td></tr>
+        <tr><td class="c">12/26</td><td>기내 (상하이 경유, 12/27 귀국)</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<style>
+ul.tips{margin:0;padding-left:18px}
+ul.tips li{margin:6px 0}
+footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+</style>
+<section id="tips">
+  <h2>참고</h2>
+  <div class="card">
+    <ul class="tips">
+      <li>도착비자는 출발 2일 전에 온라인으로 신청하고 카드로 결제합니다.</li>
+      <li>관광지 입장료는 카드만 받는 곳이 많습니다.</li>
+      <li>야간버스는 에어컨이 세니 겉옷·목베개·간식을 챙기세요.</li>
+      <li>12월 낮 기온은 20도 안팎이고 새벽·밤은 쌀쌀합니다. 홍해 수온은 22–23도라 스노클링 때 웻슈트 대여를 확인하세요.</li>
+      <li>팁(박시시)용 소액 지폐를 따로 준비해 두세요.</li>
+      <li>학생증(ISIC)이 있으면 입장료 대부분이 50% 할인됩니다.</li>
+      <li>인천공항 주차는 12/19–27로 예약합니다.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>즐거운 여행 되세요 · 경비는 12월 11일 시트 기준</footer>
+
+<script>
+(function(){
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  function pad(n){return n<10?'0'+n:''+n}
+  var now=new Date(), key=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  var start=new Date(2026,11,19), today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var diff=Math.round((start-today0)/86400000);
+  var title=document.getElementById('todayTitle'), text=document.getElementById('todayText');
+  var day=document.querySelector('.day[data-date="'+key+'"]');
+  if(day){
+    day.classList.add('is-today');
+    var chip=document.querySelector('.days a[data-date="'+key+'"]'); if(chip) chip.classList.add('is-today');
+    var h=day.querySelector('h3'); h.insertAdjacentHTML('beforeend','<span class="badge">오늘</span>');
+    title.textContent='오늘 '+day.querySelector('.date').textContent+' · '+h.firstChild.textContent;
+    text.innerHTML=day.querySelector('.stay').textContent.replace(' · 🗺 지도','')+' · <a href="#'+day.id+'">오늘 일정 보기</a>';
+  } else if(diff>0){
+    title.textContent='출발까지 D-'+diff;
+  } else if(diff<-8){
+    title.textContent='여행 끝! 수고 많으셨습니다';text.textContent='2026.12.19 – 12.27 이집트';
+  }
+  var sched=document.getElementById('schedule'),vAll=document.getElementById('vAll'),vDay=document.getElementById('vDay');
+  var dayIds=[].map.call(document.querySelectorAll('.day'),function(d){return d.id});
+  var sel=day?day.id:(diff>0?'d19':(diff<-8?'d27':'d19'));
+  function pick(id){
+    sel=id;
+    document.querySelectorAll('.day').forEach(function(d){d.classList.toggle('show',d.id===id)});
+    document.querySelectorAll('.days a').forEach(function(a){a.classList.toggle('sel',a.getAttribute('href')==='#'+id&&sched.classList.contains('oneday'))});
+  }
+  var words={'새벽':300,'아침':480,'점심':720,'오후':840,'저녁':1080,'밤':1260,'그후':1020};
+  function mins(li){var t=li.querySelector('.t').textContent.trim(),m=t.match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):(t in words?words[t]:null)}
+  function findNow(){
+    var d=new Date(),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),cur=d.getHours()*60+d.getMinutes();
+    var all=[];document.querySelectorAll('.day').forEach(function(dy){dy.querySelectorAll('ol.tl>li').forEach(function(li){all.push({li:li,day:dy,date:dy.dataset.date,m:mins(li)})})});
+    var stamp=k+' '+pad(Math.floor(cur/60))+':'+pad(cur%60),ci=-1;
+    all.forEach(function(x,i){if(x.m===null)return;var s=x.date+' '+pad(Math.floor(x.m/60))+':'+pad(x.m%60);if(s<=stamp)ci=i});
+    return {all:all,ci:ci};
+  }
+  function tag(li,cls,txt){li.classList.add(cls);var w=li.querySelector('.what')||li;w.insertAdjacentHTML('beforeend','<span class="ntag">'+txt+'</span>')}
+  function renderNow(){
+    var r=findNow(),all=r.all,ci=r.ci;
+    document.querySelectorAll('.cur-item,.next-item').forEach(function(l){l.classList.remove('cur-item','next-item')});
+    document.querySelectorAll('ol.tl .ntag').forEach(function(t){t.remove()});
+    if(ci>=0&&ci<all.length-1){tag(all[ci].li,'cur-item','지금');tag(all[ci+1].li,'next-item','다음');}
+  }
+  function mode(m){
+    sched.classList.toggle('oneday',m==='day');
+    vAll.setAttribute('aria-pressed',m==='all');vDay.setAttribute('aria-pressed',m==='day');
+    store.set('view',m);pick(sel);
+  }
+  vAll.addEventListener('click',function(){mode('all')});
+  vDay.addEventListener('click',function(){mode('day')});
+  renderNow();setInterval(function(){renderNow()},60000);
+  document.querySelectorAll('.days a').forEach(function(a){a.addEventListener('click',function(e){
+    var id=a.getAttribute('href').slice(1);
+    if(sched.classList.contains('oneday')){e.preventDefault();pick(id);}
+  })});
+  var saved=store.get('view');
+  if(saved==='all') mode('all'); else if(saved==='day'||saved==='now'||day) mode('day');
+  /* ---- 꼭 내야 하는 돈: 이 사이트(가족 공유) + 경비 시트 연동 ---- */
+  var API=''; /* 구글 시트 연결 주소 (Apps Script 웹 앱) */
+  var KEY='eg26-7c59005fc4c1';
+  var syncNote=document.getElementById('syncNote'),online=false,lastSync=0;
+  var TILE={cash:{tot:330,life:262.06,items:{'pay-h20':16.56,'pay-h22':15.30,'pay-hrg':36.08}},egp:{tot:11315,life:8357,items:{'pay-sim':558,'pay-saq':2400}}};
+  function f2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function f0(n){return Math.round(n).toLocaleString('en-US')}
+  var REQ={Cash:[['pay-h20','12/20 숙소',16.56],['pay-h22','12/22 숙소',15.30],['pay-hrg','후르가다 현지 결제',36.08]],Egp:[['pay-sim','유심',558],['pay-saq','사카라·다슈르',2400]],Card:[['pay-visa','도착비자 3인',108]]};
+  var SP=[];
+  function spent(c){return SP.reduce(function(a,x){return a+(x.cur===c?+x.amt||0:0)},0)}
+  function updTiles(){
+    var p=function(k){return store.get(k)==='1'};
+    [['cash','Cash','달러',f2],['egp','Egp','파운드',f0]].forEach(function(a){
+      var t=TILE[a[0]],paid=0,left=0,sp=spent(a[2]);Object.keys(t.items).forEach(function(k){if(p(k))paid+=t.items[k];else left+=t.items[k]});
+      var rem=t.tot-paid-sp,life=t.life-sp;
+      document.getElementById('tv'+a[1]).textContent=a[3](rem).replace(/\.00$/,'')+a[2];
+      document.getElementById('tw'+a[1]).textContent=(left?'필수 남음 '+a[3](left):'필수 다 냄 ✓')+' · 생활비 남음 '+a[3](life);
+      document.getElementById('sl'+a[1]).textContent=a[3](life)+a[2];
+    });
+    var v=p('pay-visa');
+    document.getElementById('tvCard').textContent=v?'0달러':'108달러';
+    document.getElementById('twCard').textContent=v?'도착비자 냄 ✓':'330달러와 별도';
+    var sw=spent('원');
+    document.getElementById('tvRes').textContent=(200000-sw).toLocaleString('ko-KR')+'원';
+    document.getElementById('twRes').textContent=sw?'예비금에서 '+sw.toLocaleString('ko-KR')+'원 씀':'안 쓰면 그대로';
+    Object.keys(REQ).forEach(function(id){var ul=document.getElementById('rq'+id);ul.textContent='';
+      REQ[id].forEach(function(r){var li=document.createElement('li');li.textContent=r[1]+' '+(id==='Egp'?f0(r[2]):f2(r[2]).replace(/\.00$/,''));if(p(r[0]))li.className='done';ul.appendChild(li)})});
+    if(typeof addKrw==='function'&&document.getElementById('rUSD')) addKrw();
+  }
+  function setPaid(k,on){
+    store.set(k,on?'1':'0');
+    document.querySelectorAll('.chk input[data-k="'+k+'"]').forEach(function(c){c.checked=on});
+    document.querySelectorAll('[data-pay="'+k+'"]').forEach(function(p){p.classList.toggle('ok',on);p.classList.toggle('due',!on);p.classList.toggle('paid',on)});
+    updTiles();
+  }
+  function note(){
+    var t=lastSync?' (마지막 동기화 '+pad(new Date(lastSync).getHours())+':'+pad(new Date(lastSync).getMinutes())+')':'';
+    var m=!API?'아직 구글 시트와 연결되지 않아 이 휴대폰에만 저장됩니다.':online?'구글 시트와 연결됨 · 가족 모두에게 같이 보입니다'+t+'.':'구글 시트에 연결하는 중입니다… 연결이 안 되면 이 휴대폰에 저장했다가 나중에 보냅니다.';
+    syncNote.textContent=m; if(spNote) spNote.textContent=m;
+  }
+  /* 보내지 못한 변경은 큐에 쌓았다가 다시 보냄 */
+  function queue(){try{return JSON.parse(store.get('queue')||'[]')}catch(e){return []}}
+  function setQueue(q){store.set('queue',JSON.stringify(q))}
+  function send(body){
+    if(!API){return}
+    var q=queue();q.push(body);setQueue(q);flush();
+  }
+  var flushing=false;
+  function flush(){
+    if(!API||flushing) return; var q=queue(); if(!q.length) return; flushing=true;
+    var body=q[0];
+    fetch(API,{method:'POST',body:JSON.stringify(Object.assign({key:KEY},body))}).then(function(r){return r.json()}).then(function(s){
+      flushing=false; if(!s||!s.ok){ if(s&&s.error==='key'){setQueue([]);syncNote.textContent='시트 연결 키가 맞지 않습니다.';} return }
+      setQueue(queue().slice(1)); if(queue().length) flush(); else applyState(s);
+    }).catch(function(){flushing=false;online=false;note()});
+  }
+  function pull(){
+    if(!API) {note();return}
+    if(queue().length){flush();return}
+    fetch(API+'?action=state').then(function(r){return r.json()}).then(function(s){if(s&&s.ok&&!queue().length)applyState(s)}).catch(function(){online=false;note()});
+  }
+  function applyState(s){
+    online=true;lastSync=Date.now();
+    Object.keys(s.pay||{}).forEach(function(k){setPaid(k,!!s.pay[k])});
+    SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw}});
+    store.set('spend',JSON.stringify(SP));
+    if(typeof renderSp==='function'&&spList) renderSp();
+    note();
+  }
+  document.querySelectorAll('.chk input').forEach(function(c){
+    if(store.get(c.dataset.k)==='1') setPaid(c.dataset.k,true);
+    c.addEventListener('change',function(){var k=c.dataset.k,on=c.checked;setPaid(k,on);send({action:'pay',k:k,paid:on})});
+  });
+
+  /* ---- 생활비 기록: 사이트(가족 공유) + 경비 시트 A41부터 ---- */
+  var spForm=document.getElementById('spForm'),spList=document.getElementById('spList'),spNote=document.getElementById('spNote');
+  function rateOf(c){var u=parseFloat(document.getElementById('rUSD').value)||1347,e=parseFloat(document.getElementById('rEGP').value)||46.8;return c==='달러'?u:c==='파운드'?u/e:1}
+  function fmtAmt(x){return x.cur==='원'?Math.round(x.amt).toLocaleString('ko-KR')+'원':x.cur==='달러'?f2(x.amt).replace(/\.00$/,'')+'달러':f0(x.amt)+'파운드'}
+  function when(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+  function loadLocal(){try{return JSON.parse(store.get('spend')||'[]')}catch(e){return []}}
+  function renderSp(){
+    SP.sort(function(a,b){return a.t-b.t});
+    spList.textContent='';
+    SP.slice().reverse().forEach(function(x){
+      var li=document.createElement('li'),w=document.createElement('span'),a=document.createElement('span'),b=document.createElement('button');
+      w.className='sw';w.textContent=x.what;var sm=document.createElement('small');sm.textContent=when(x.t)+' · '+(x.cur==='달러'?'달러 현금':x.cur==='파운드'?'트래블월렛':'예비금 카드');w.appendChild(sm);
+      a.className='sa';a.textContent=fmtAmt(x);if(x.cur!=='원'){var k=document.createElement('small');k.textContent='약 '+Math.round(x.krw).toLocaleString('ko-KR')+'원';a.appendChild(k)}
+      var ed=document.createElement('button');ed.type='button';ed.textContent='✎';ed.setAttribute('aria-label',x.what+' 기록 수정');
+      ed.addEventListener('click',function(){startEdit(x)});
+      if(x.id===editId) li.className='editing';
+      b.type='button';b.textContent='×';b.setAttribute('aria-label',x.what+' 기록 지우기');
+      b.addEventListener('click',function(){delSp(x.id)});
+      li.appendChild(w);li.appendChild(a);li.appendChild(ed);li.appendChild(b);spList.appendChild(li);
+    });
+    updTiles();
+  }
+  function addSp(x){
+    SP.push(x);renderSp();store.set('spend',JSON.stringify(SP));
+    send({action:'save',item:x});
+  }
+  function delSp(id){
+    if(id===editId) endEdit();
+    SP=SP.filter(function(x){return x.id!==id});renderSp();
+    store.set('spend',JSON.stringify(SP));
+    send({action:'del',id:id});
+  }
+  var spWhen=document.getElementById('spWhen'),spSubmit=document.getElementById('spSubmit'),spCancel=document.getElementById('spCancel'),editId=null,whenDirty=false;
+  function toLocalInput(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+  function fromLocalInput(v){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():Date.now()}
+  function nowWhen(){if(!editId&&!whenDirty) spWhen.value=toLocalInput(Date.now())}
+  spWhen.addEventListener('input',function(){whenDirty=true});
+  spForm.addEventListener('focusin',nowWhen);
+  setInterval(nowWhen,30000);nowWhen();
+  function startEdit(x){
+    editId=x.id;
+    document.getElementById('spWhat').value=x.what;document.getElementById('spAmt').value=x.amt;document.getElementById('spCur').value=x.cur;spWhen.value=toLocalInput(x.t);
+    spSubmit.textContent='수정 저장';spCancel.hidden=false;spForm.classList.add('editing');renderSp();
+    spForm.scrollIntoView({block:'center'});
+  }
+  function endEdit(){
+    editId=null;whenDirty=false;spForm.reset();spSubmit.textContent='기록하기';spCancel.hidden=true;spForm.classList.remove('editing');nowWhen();
+  }
+  spCancel.addEventListener('click',function(){endEdit();renderSp()});
+  spForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var what=document.getElementById('spWhat').value.trim(),amt=parseFloat(document.getElementById('spAmt').value),cur=document.getElementById('spCur').value,t=fromLocalInput(spWhen.value);
+    if(!what||!(amt>0)) return;
+    if(editId){
+      var x={id:editId,t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur)};
+      SP=SP.map(function(y){return y.id===editId?x:y});endEdit();renderSp();
+      store.set('spend',JSON.stringify(SP));
+      send({action:'save',item:x});return;
+    }
+    addSp({id:'s'+Date.now()+Math.floor(Math.random()*1000),t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur)});
+    document.getElementById('spWhat').value='';document.getElementById('spAmt').value='';whenDirty=false;nowWhen();document.getElementById('spWhat').focus();
+  });
+  SP=loadLocal();
+  renderSp();note();pull();
+  setInterval(pull,60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
+  window.addEventListener('online',pull);
+
+
+  /* ---- 실시간 예보 (Open-Meteo, 출발 16일 전부터 나옴) ---- */
+  (function(){
+    var C={cai:[30.04,31.24,'카이로'],lux:[25.69,32.64,'룩소르'],hrg:[27.26,33.81,'후르가다'],inc:[37.46,126.44,'인천']};
+    function emo(c){return c===0?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=67||(c>=80&&c<=82)?'🌧️':c<=77||c===85||c===86?'🌨️':c>=95?'⛈️':'🌥️'}
+    var boxes=[].slice.call(document.querySelectorAll('.wx[data-d]')),hit=0,todo=0;
+    Object.keys(C).forEach(function(k){
+      var c=C[k];todo++;
+      fetch('https://api.open-meteo.com/v1/forecast?latitude='+c[0]+'&longitude='+c[1]+'&daily=weather_code,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean&timezone=auto&forecast_days=16')
+      .then(function(r){return r.json()}).then(function(j){
+        var d=j.daily;if(!d||!d.time) return;
+        boxes.forEach(function(b){
+          if(b.dataset.c!==k) return; var i=d.time.indexOf(b.dataset.d); if(i<0||d.temperature_2m_max[i]==null) return;
+          hit++;
+          b.querySelector('.we').textContent=emo(d.weather_code[i]);
+          b.querySelector('b.num').textContent=Math.round(d.temperature_2m_max[i])+'° / '+Math.round(d.temperature_2m_min[i])+'°';
+          var sm=b.querySelector('small'); sm.textContent=c[2]+(d.relative_humidity_2m_mean[i]!=null?' · 습도 '+Math.round(d.relative_humidity_2m_mean[i])+'%':'')+' · 실시간 예보';
+          b.classList.add('live');
+        });
+      }).catch(function(){}).then(function(){if(--todo===0&&hit) document.getElementById('wxSrc').textContent='날짜별 칸은 실시간 예보, 이 표는 12월 평년';});
+    });
+  })();
+
+  /* ---- 달러·파운드 옆에 한화 표시 ---- */
+  function won(n){return n>=10000?(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만 원':(Math.round(n/10)*10).toLocaleString('ko-KR')+'원'}
+  function addKrw(){
+    var u=parseFloat(document.getElementById('rUSD').value)||1347,e=parseFloat(document.getElementById('rEGP').value)||46.8;
+    document.querySelectorAll('.krw').forEach(function(x){x.remove()});
+    var re=/(\d[\d,]*(?:\.\d+)?)(?:–(\d[\d,]*(?:\.\d+)?))?(달러|파운드)/g;
+    document.querySelectorAll('.cost .pill, .chk .amt, .tile .v, #flights td .pill, .split .r').forEach(function(el){
+      if(el.textContent.indexOf('원')>-1) return;
+      var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode()) nodes.push(n);
+      nodes.forEach(function(t){
+        var txt=t.nodeValue,m,last=0,frag=document.createDocumentFragment(),hit=false;re.lastIndex=0;
+        while(m=re.exec(txt)){
+          hit=true;var rate=m[3]==='달러'?u:u/e,a=parseFloat(m[1].replace(/,/g,''))*rate,b=m[2]?parseFloat(m[2].replace(/,/g,''))*rate:null;
+          if(!a) continue;
+          frag.appendChild(document.createTextNode(txt.slice(last,re.lastIndex)));
+          var s=document.createElement('small');s.className='krw';
+          s.textContent='(약 '+(b?won(a).replace(/만 원|원/,'')+'–'+won(b):won(a))+')';
+          frag.appendChild(s);last=re.lastIndex;
+        }
+        if(hit){frag.appendChild(document.createTextNode(txt.slice(last)));t.parentNode.replaceChild(frag,t)}
+      });
+    });
+  }
+  var amt=document.getElementById('amt'),cur=document.getElementById('cur'),rU=document.getElementById('rUSD'),rE=document.getElementById('rEGP');
+  if(store.get('rate-usd')) rU.value=store.get('rate-usd');
+  if(store.get('rate-egp')) rE.value=store.get('rate-egp');
+  function f(n,d){return n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+  function calc(){
+    var a=parseFloat(amt.value)||0,u=parseFloat(rU.value)||1347,e=parseFloat(rE.value)||46.8,usd;
+    usd=cur.value==='USD'?a:cur.value==='EGP'?a/e:a/u;
+    document.getElementById('oKRW').textContent=f(usd*u,0)+'원';
+    document.getElementById('oUSD').textContent=f(usd,2)+'달러';
+    document.getElementById('oEGP').textContent=f(usd*e,0)+'파운드';
+  }
+  [amt,cur].forEach(function(el){el.addEventListener('input',calc)});
+  rU.addEventListener('input',function(){store.set('rate-usd',rU.value);calc();addKrw()});
+  rE.addEventListener('input',function(){store.set('rate-egp',rE.value);calc();addKrw()});
+  calc();addKrw();
+
+  /* ---- 탭: 해당 항목만 보이기 ---- */
+  var SECS=['schedule','money','calc','flights','tips'];
+  function route(){
+    var h=(location.hash||'').slice(1),sec='schedule',mv=null;
+    if(h==='all') sec='all';
+    else if(SECS.indexOf(h)>-1) sec=h;
+    else if(/^map-(d\d\d|all)$/.test(h)){sec='schedule';mv=h}
+    else if(/^d\d\d$/.test(h)) sec='schedule';
+    document.body.classList.toggle('tabbed',sec!=='all');
+    SECS.forEach(function(id){var el=document.getElementById(id);if(el) el.classList.toggle('on',sec==='all'||id===sec)});
+    document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+sec)});
+    if(mv){var md=document.getElementById(mv);if(md){md.open=true;var dd=md.closest('article');if(dd&&sched.classList.contains('oneday'))pick(dd.id);setTimeout(function(){md.scrollIntoView({block:'start'})},0)}}
+    if(/^d\d\d$/.test(h)){var d=document.getElementById(h);if(d){if(sched.classList.contains('oneday'))pick(h);setTimeout(function(){d.scrollIntoView({block:'start'})},0)}}
+    else if(sec!=='all'&&!mv) window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
