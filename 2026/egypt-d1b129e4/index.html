@@ -935,7 +935,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
 <script>
 (function(){
   // 예약서 보기 앱(나만 접근) 주소. 배포 후 여기에 넣으면 버튼이 나타납니다.
-  var BV='';
+  var BV='https://script.google.com/macros/s/AKfycby_RLufK9QovprurUaJCsdAB06cwe0VkRBqkLRviBiWVcIjv8GK1ZnjTNA5GdzwahfTGA/exec';
   if(!BV)return;
   document.querySelectorAll('a.bkv').forEach(function(a){a.href=BV+'?h='+a.dataset.h;a.target='_blank';a.rel='noopener';a.hidden=false;});
 })();
