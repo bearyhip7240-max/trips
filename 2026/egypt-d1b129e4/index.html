@@ -1184,7 +1184,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
       store.set('talkL',l);store.set('talkC-'+l,c);
     }
     sw.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l,store.get('talkC-'+b.dataset.l))})});
-    document.querySelectorAll('.plc button').forEach(function(b){b.addEventListener('click',function(){show(b.parentNode.dataset.l,b.dataset.c)})});
+    document.querySelectorAll('.plc[data-l] button').forEach(function(b){b.addEventListener('click',function(){show(b.parentNode.dataset.l,b.dataset.c)})});
     var l=store.get('talkL')||'ar';show(l,store.get('talkC-'+l));
   })();
   /* ---- 음식: 도시별 보기 ---- */
