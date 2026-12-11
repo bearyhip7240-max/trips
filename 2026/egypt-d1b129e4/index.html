@@ -540,7 +540,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   var saved=store.get('view');
   if(saved==='all') mode('all'); else if(saved==='day'||saved==='now'||day) mode('day');
   /* ---- 꼭 내야 하는 돈: 이 사이트(가족 공유) + 경비 시트 연동 ---- */
-  var API=''; /* 구글 시트 연결 주소 (Apps Script 웹 앱) */
+  var API='https://script.google.com/macros/s/AKfycbz71ueHbL1E1SQhW2g0Lir2In_wv9LLb5VKuc67bOK77A98WOj_brfeT4MPjEs7N8bX/exec'; /* 구글 시트 연결 주소 (Apps Script 웹 앱) */
   var KEY='eg26-7c59005fc4c1';
   var syncNote=document.getElementById('syncNote'),online=false,lastSync=0;
   var TILE={cash:{tot:330,life:262.06,items:{'pay-h20':16.56,'pay-h22':15.30,'pay-hrg':36.08}},egp:{tot:11315,life:8357,items:{'pay-sim':558,'pay-saq':2400}}};
