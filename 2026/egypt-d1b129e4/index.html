@@ -614,6 +614,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     online=true;lastSync=Date.now();
     Object.keys(s.pay||{}).forEach(function(k){setPaid(k,!!s.pay[k])});
     SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw,where:x.where||''}});
+    if(s.rates&&window.setLiveRate) setLiveRate(s.rates.krw,s.rates.egp,'구글 금융 · '+pad(new Date().getHours())+':'+pad(new Date().getMinutes())+' 확인, 1분마다 갱신');
     store.set('spend',JSON.stringify(SP));
     if(typeof renderSp==='function'&&spList) renderSp();
     note();
@@ -813,17 +814,25 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   rU.addEventListener('input',function(){store.set('rate-usd',rU.value);manual();rateChanged()});
   rE.addEventListener('input',function(){store.set('rate-egp',rE.value);manual();rateChanged()});
   /* 실시간 환율: open.er-api.com (하루 한 번 갱신, 키 없음) */
+  window.setLiveRate=function(k,e,src){
+    if(!(k>0&&e>0)) return; liveSrc=src;
+    store.set('rate-live',JSON.stringify({k:k,e:e,ws:src}));
+    if(store.get('rate-manual')==='1'){rateNote.textContent='직접 고친 환율을 쓰는 중입니다. 실시간: 1달러 = '+Math.round(k).toLocaleString('ko-KR')+'원 · '+e.toFixed(2)+'파운드 ('+src+')';rateLive.hidden=false;return}
+    var nk=Math.round(k*10)/10,ne=Math.round(e*100)/100,ch=String(nk)!==rU.value||String(ne)!==rE.value;
+    rU.value=nk;rE.value=ne;store.set('rate-usd',rU.value);store.set('rate-egp',rE.value);
+    rateNote.textContent='실시간 환율입니다 ('+src+'). 다르면 두 칸을 직접 고치세요.';if(ch)rateChanged();
+  };
+  var liveSrc='';
   function liveRates(){
+    /* 시트(구글 금융)에서 못 받았을 때만 쓰는 예비: open.er-api.com (하루 한 번 갱신) */
     fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(j){
+      if(liveSrc.indexOf('구글')===0) return;
       var k=j&&j.rates&&j.rates.KRW,e=j&&j.rates&&j.rates.EGP; if(!k||!e) throw 0;
-      var when=new Date((j.time_last_update_unix||0)*1000),ws=(when.getMonth()+1)+'/'+when.getDate()+' '+pad(when.getHours())+':'+pad(when.getMinutes());
-      store.set('rate-live',JSON.stringify({k:k,e:e,ws:ws}));
-      if(store.get('rate-manual')==='1'){rateNote.textContent='직접 고친 환율을 쓰는 중입니다. 실시간: 1달러 = '+Math.round(k).toLocaleString('ko-KR')+'원 · '+e.toFixed(2)+'파운드 ('+ws+' 기준)';rateLive.hidden=false;return}
-      rU.value=Math.round(k*10)/10;rE.value=Math.round(e*100)/100;store.set('rate-usd',rU.value);store.set('rate-egp',rE.value);
-      rateNote.textContent='실시간 환율입니다 ('+ws+' 기준, 하루 한 번 갱신). 다르면 두 칸을 직접 고치세요.';rateChanged();
-    }).catch(function(){rateNote.textContent='실시간 환율을 못 불러와 마지막 값을 씁니다. 다르면 두 칸을 직접 고치세요.'});
+      var w=new Date((j.time_last_update_unix||0)*1000);
+      setLiveRate(k,e,(w.getMonth()+1)+'/'+w.getDate()+' '+pad(w.getHours())+':'+pad(w.getMinutes())+' 기준, 예비 환율');
+    }).catch(function(){if(!liveSrc)rateNote.textContent='실시간 환율을 못 불러와 마지막 값을 씁니다. 다르면 두 칸을 직접 고치세요.'});
   }
-  rateLive.addEventListener('click',function(){store.set('rate-manual','0');rateLive.hidden=true;liveRates()});
+  rateLive.addEventListener('click',function(){store.set('rate-manual','0');rateLive.hidden=true;var L=null;try{L=JSON.parse(store.get('rate-live')||'null')}catch(e){}if(L)setLiveRate(L.k,L.e,L.ws);if(typeof pull==='function')pull();liveRates()});
   if(store.get('rate-manual')==='1'){rateLive.hidden=false}
   calc();addKrw();liveRates();
 
