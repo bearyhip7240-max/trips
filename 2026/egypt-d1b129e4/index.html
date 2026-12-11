@@ -47,6 +47,23 @@ a{color:var(--lapis)}:focus-visible{outline:2px solid var(--gold);outline-offset
     <div class="today" id="today"><b id="todayTitle">출발까지 D-8</b><span id="todayText">12월 19일(토) 16:10 인천 출발</span></div>
   </div>
 </header>
+<style>
+#flyBar{font-size:13px;font-weight:700;padding:6px 16px;background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;gap:8px;align-items:center}
+#flyBar[hidden]{display:none}
+.nav #flyBar a{color:var(--bg);background:none;border:0;padding:0;font-size:13px;white-space:nowrap;text-decoration:underline}
+.fly{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--card);margin:12px 0}
+.fly .fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fly .fn{font-size:20px;font-weight:800}
+.fly .fr{font-size:15px;font-weight:600}
+.fly .fs{font-size:15px;margin:6px 0 2px;font-weight:700}
+.fly .fs.air{color:#1d5fa8}.fly .fs.soon{color:#b4541a}
+.fly .ft{font-size:13px;color:var(--muted)}
+.fly .fb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fly .fb a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:11px 8px;border-radius:10px;border:1px solid var(--line);color:inherit}
+.fly .fb a.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fly .fx{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+<div class="wrap"><div id="flyNow" class="fly" hidden></div></div>
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -57,7 +74,7 @@ body.tabbed main>section:not(.on),body.tabbed section:not(.on){display:none}
 </style>
 <nav class="nav" aria-label="바로가기"><div class="wrap">
   <a href="#all">전체</a><a href="#schedule">일정</a><a href="#money">경비</a><a href="#calc">환율 계산</a><a href="#flights">항공·숙소</a><a href="#contacts">연락처</a><a href="#tips">참고</a>
-</div></nav>
+</div><div id="flyBar" hidden></div></nav>
 
 <main class="wrap">
 
@@ -438,6 +455,7 @@ a.map{color:var(--lapis);font-weight:600;text-decoration:underline;text-underlin
 </style>
 <section id="flights">
   <h2>항공·숙소</h2>
+  <div id="flyNext" class="fly"></div>
   <div class="card">
     <h3>항공편 (중국동방항공)</h3>
     <div class="tbl"><table class="num">
@@ -871,6 +889,46 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   }
   window.addEventListener('hashchange',route);
   route();
+})();
+</script>
+<script>
+(function(){
+  var F=[
+    {n:'MU5012',fa:'CES5012',fr:'mu5012',a:'인천',b:'상하이',d:'2026-12-19T07:10:00Z',r:'2026-12-19T09:20:00Z',dl:'12/19(토) 16:10',al:'17:20',dz:9,az:8,term:'인천 제1터미널'},
+    {n:'MU223',fa:'CES223',fr:'mu223',a:'상하이',b:'카이로',d:'2026-12-19T17:00:00Z',r:'2026-12-20T05:30:00Z',dl:'12/20(일) 01:00',al:'07:30',dz:8,az:2,term:'상하이 푸둥'},
+    {n:'MU224',fa:'CES224',fr:'mu224',a:'카이로',b:'상하이',d:'2026-12-26T11:00:00Z',r:'2026-12-26T21:50:00Z',dl:'12/26(토) 13:00',al:'12/27 05:50',dz:2,az:8,term:'카이로 공항'},
+    {n:'MU5041',fa:'CES5041',fr:'mu5041',a:'상하이',b:'인천',d:'2026-12-27T00:40:00Z',r:'2026-12-27T02:55:00Z',dl:'12/27(일) 08:40',al:'11:55',dz:8,az:9,term:'상하이 푸둥'}
+  ];
+  function now(){var q=(location.search.match(/[?&]now=([^&]+)/)||[])[1];return q?new Date(decodeURIComponent(q)):new Date();}
+  function dur(ms){var m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);m%=60;return (h?h+'시간 ':'')+m+'분';}
+  function card(f,t,big){
+    var d=new Date(f.d),r=new Date(f.r),st,cls='';
+    if(t<d){var left=d-t;
+      if(left>48*3600e3){st='출발까지 D-'+Math.ceil((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))/864e5);}
+      else{st='출발까지 '+dur(left);cls=left<3*3600e3?'soon':'';}
+    } else if(t<r){st='비행 중 · 도착까지 약 '+dur(r-t);cls='air';}
+    else st='도착 예정 시각이 지났습니다';
+    var tip=(t<d&&d-t<3*3600e3)?'게이트가 나왔는지 아래 버튼으로 확인하세요. 탑승은 보통 출발 40–50분 전에 시작합니다.':
+            (t<d?'게이트는 보통 출발 1–2시간 전에 나옵니다. 지연 여부는 지금도 확인할 수 있습니다.':'');
+    return '<div class="fh"><span class="fn">'+(big?'✈️ ':'다음 항공편 · ')+f.n+'</span><span class="fr">'+f.a+' → '+f.b+'</span></div>'+
+      '<div class="fs '+cls+'">'+st+'</div>'+
+      '<div class="ft">'+f.dl+' 출발 ('+f.a+' 현지) → '+f.al+' 도착 ('+f.b+' 현지) · '+f.term+'</div>'+
+      '<div class="fb"><a class="p" href="https://www.flightaware.com/live/flight/'+f.fa+'" target="_blank" rel="noopener">지연·게이트 확인</a>'+
+      '<a href="https://www.flightradar24.com/data/flights/'+f.fr+'" target="_blank" rel="noopener">비행 위치 보기</a></div>'+
+      (tip?'<div class="fx">'+tip+'</div>':'');
+  }
+  function pick(t){for(var i=0;i<F.length;i++){if(t<new Date(new Date(F[i].r).getTime()+3600e3))return F[i];}return null;}
+  function run(){
+    var t=now(),f=pick(t),nx=document.getElementById('flyNext'),bn=document.getElementById('flyNow');
+    if(!f){nx.hidden=true;bn.hidden=true;return;}
+    nx.innerHTML=card(f,t,false);nx.hidden=false;
+    var inWin=t>new Date(new Date(f.d).getTime()-24*3600e3);
+    bn.hidden=!inWin; if(inWin)bn.innerHTML=card(f,t,true);
+    var fb=document.getElementById('flyBar'); fb.hidden=!inWin;
+    if(inWin){var st=bn.querySelector('.fs').textContent;fb.innerHTML='<span>✈️ '+f.n+' · '+st+'</span><a href="https://www.flightaware.com/live/flight/'+f.fa+'" target="_blank" rel="noopener">지연·게이트 ›</a>';}
+  }
+  run(); setInterval(run,60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)run();});
 })();
 </script>
 </body>
