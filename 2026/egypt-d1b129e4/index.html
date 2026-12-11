@@ -35,6 +35,11 @@ a{color:var(--lapis)}:focus-visible{outline:2px solid var(--gold);outline-offset
 .route span small{font-size:10.5px;opacity:.8}
 .route span.via{background:transparent;border:1px dashed rgba(255,255,255,.45)}
 .route i{font-style:normal;opacity:.7;align-self:center}
+.route span.now{background:#fff;color:#1d3f73;border:2px solid #ffd76a;font-weight:700;box-shadow:0 0 0 3px rgba(255,215,106,.35)}
+.route span.now small{opacity:1;color:#1d3f73}
+.route span.now b{display:block;font-size:10px;background:#ffd76a;color:#5a4300;border-radius:6px;padding:0 6px;margin-bottom:2px}
+.route span.done{opacity:.45}.route span.done small::after{content:' ✓'}
+.route span.next small::after{content:' · 다음'}
 .today{margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px}
 .today b{font-size:18px;display:block}
 .today a{color:#fff;font-weight:600}
@@ -43,7 +48,7 @@ a{color:var(--lapis)}:focus-visible{outline:2px solid var(--gold);outline-offset
   <div class="wrap">
     <h1>이집트 가족 여행</h1>
     <div class="sub num">2026.12.19(토) – 12.27(일) · 3인 · 중국동방항공 상하이 경유</div>
-    <div class="route" aria-label="이동 경로"><span class="via">상하이<small>12/19 경유</small></span><i>→</i><span>카이로·기자<small>12/20–21</small></span><i>→</i><span>룩소르<small>12/22–23</small></span><i>→</i><span>후르가다<small>12/23–24</small></span><i>→</i><span>카이로<small>12/25–26</small></span><i>→</i><span class="via">상하이<small>12/27 경유</small></span></div>
+    <div class="route" aria-label="이동 경로"><span class="via" data-f="2026-12-19T00:00" data-t="2026-12-20T07:30">상하이<small>12/19 경유</small></span><i>→</i><span data-f="2026-12-20T07:30" data-t="2026-12-22T08:00">카이로·기자<small>12/20–21</small></span><i>→</i><span data-f="2026-12-22T08:00" data-t="2026-12-23T18:30">룩소르<small>12/22–23</small></span><i>→</i><span data-f="2026-12-23T18:30" data-t="2026-12-25T03:00">후르가다<small>12/23–24</small></span><i>→</i><span data-f="2026-12-25T03:00" data-t="2026-12-27T05:50">카이로<small>12/25–26</small></span><i>→</i><span class="via" data-f="2026-12-27T05:50" data-t="2026-12-28T00:00">상하이<small>12/27 경유</small></span></div>
     <div class="today" id="today"><b id="todayTitle">출발까지 D-8</b><span id="todayText">12월 19일(토) 16:10 인천 출발</span></div>
   </div>
 </header>
@@ -1069,6 +1074,17 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
       var t=tx.value.trim();if(!t){tx.focus();return}
       window.open('https://translate.google.com/?sl='+encodeURIComponent(fr.value)+'&tl='+encodeURIComponent(to.value)+'&text='+encodeURIComponent(t)+'&op=translate','_blank','noopener');
     };
+  })();
+  /* ---- 머리말 경로: 날짜에 따라 지금 있는 곳 표시 ---- */
+  (function(){
+    var sp=[].slice.call(document.querySelectorAll('.route span[data-f]'));if(!sp.length)return;
+    function tm(v){var m=/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(v);return new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime()}
+    function upd(){var n=Date.now(),nx=false;sp.forEach(function(e){var f=tm(e.dataset.f),t=tm(e.dataset.t),b=e.querySelector('b');if(b)b.remove();
+      e.classList.remove('now','done','next');
+      if(n>=t)e.classList.add('done');else if(n>=f){e.classList.add('now');var x=document.createElement('b');x.textContent='지금 여기';e.insertBefore(x,e.firstChild)}
+      else if(!nx){nx=true;if(!sp.some(function(z){return n>=tm(z.dataset.f)&&n<tm(z.dataset.t)}))e.classList.add('next')}
+      if(n>=f&&n<t)nx=true});}
+    upd();setInterval(upd,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
   })();
   SP=loadLocal();
   renderSp();note();pull();
