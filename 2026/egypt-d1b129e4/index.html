@@ -368,6 +368,15 @@ tr.hpv td{padding-top:0;text-align:left}
 .spf input,.spf select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
 .spr{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
 .spf .mbtn{border:0;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.lgc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.lgc span{background:var(--gold-soft);border-radius:999px;padding:4px 10px;font-size:12.5px}.lgc b{margin-left:4px}
+.lgd{border-top:1px solid var(--line);padding:8px 0 4px}.lgh{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;margin-bottom:2px}.lgh small{color:var(--muted);font-weight:400}
+.lgr{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;padding:5px 0;font-size:13.5px}.lgr .tg{font-size:11px;border-radius:6px;padding:2px 6px;background:#eef2f5;color:var(--muted);white-space:nowrap;margin-top:1px}
+.lgr .tg.pre{background:#e6f0ff;color:#2a5db0}.lgr .tg.req{background:#e8f6ec;color:#23794a}.lgr .tg.sp{background:#fff1e0;color:#a85a00}
+.lgr small{display:block;color:var(--muted);font-size:11.5px}.lgr .a{text-align:right;font-weight:700;white-space:nowrap}.lgr .a small{font-weight:400}
+.lgr.due{opacity:.55}.lgr.due .a{font-weight:400}.lgr.click{cursor:pointer}
+.trr{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;margin:6px 0}.trr select,#trText{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;width:100%;box-sizing:border-box}
+#trSwap{border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;font-size:17px;cursor:pointer}
+#trText{resize:vertical;min-height:72px}.trb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.trb a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:inherit;text-decoration:none;background:#fff}
 .splist{list-style:none;padding:0;margin:4px 0 0}
 .spb{display:flex;gap:8px}.spcancel{flex:0 0 auto;font:inherit;font-weight:700;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
 .spf.editing{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
@@ -376,6 +385,9 @@ tr.hpv td{padding-top:0;text-align:left}
 .splist .sw small{display:block;color:var(--muted);font-size:12px}
 .splist .sa{text-align:right;font-weight:700}.splist .sa small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
 .splist button{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;font-size:16px;color:var(--muted);cursor:pointer}
+.amt .aed{margin-left:6px;border:1px solid var(--line);background:#fff;border-radius:8px;width:28px;height:28px;font-size:14px;color:var(--muted);cursor:pointer;vertical-align:middle}
+.aedf{display:flex;gap:6px;align-items:center;padding:6px 0 10px;border-bottom:1px solid var(--line)}.aedf input{font:inherit;font-size:15px;width:110px;border:1px solid var(--line);border-radius:8px;padding:6px}.aedf button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}.aedf .ok{background:var(--ink,#222);color:#fff}
+.who{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.whoh{font-weight:700;font-size:14px;margin-bottom:4px}.whor{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:4px 0;font-size:14px}.whor .bar{height:8px;background:#eef2f5;border-radius:4px;overflow:hidden}.whor .bar i{display:block;height:100%;background:var(--gold,#c9a227)}.whor .r{text-align:right;font-weight:700}.whor .r small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .chk:last-child{border-bottom:0}
 .chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok);flex:0 0 auto}
@@ -417,11 +429,17 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
     <div class="tile egp"><div class="k">트래블월렛 파운드 · 남은 돈</div><div class="v" id="tvEgp">11,315파운드</div><div class="w" id="twEgp">필수 2,958 · 생활비 8,357</div><ul class="req" id="rqEgp"></ul></div>
     <div class="tile res"><div class="k">예비금 (카드) · 남은 돈</div><div class="v" id="tvRes">200,000원</div><div class="w" id="twRes">안 쓰면 그대로</div></div>
   </div>
+  <div class="card num" id="ledger">
+    <h3>📅 언제·어디서 쓴 돈</h3>
+    <p class="note" style="margin:0">미리 낸 돈, 체크한 필수 경비, 사이트에 기록한 생활비를 쓴 순서대로 날짜·도시별로 모았습니다. 필수 경비는 체크한 시각 기준입니다. 아직 안 낸 돈은 맨 아래에 따로 두고 합계에서 뺐습니다.</p>
+    <div class="lgc" id="lgCity"></div>
+    <div id="lgDays"></div>
+  </div>
 
 
   <div class="card">
     <h3>꼭 내야 하는 돈</h3>
-    <p class="note" style="margin:0 0 4px">낸 것을 체크하세요. <span id="syncNote">체크는 이 휴대폰에만 저장됩니다.</span></p>
+    <p class="note" style="margin:0 0 4px">낸 것을 체크하세요. 금액이 다르면 ✎로 고치세요. <span id="syncNote">체크는 이 휴대폰에만 저장됩니다.</span></p>
     <label class="chk"><input type="checkbox" data-k="pay-visa"><span class="x">도착비자 3인<small>12/20 공항 · 카드 · 출발 2일 전 온라인 신청</small></span><span class="amt num">108.00달러</span></label>
     <label class="chk"><input type="checkbox" data-k="pay-sim"><span class="x">유심<small>12/20 · 현지 구매</small></span><span class="amt num">558파운드</span></label>
     <label class="chk"><input type="checkbox" data-k="pay-h20"><span class="x">기자 숙소 (12/20)<small>달러 현금</small></span><span class="amt num">16.56달러</span></label>
@@ -437,6 +455,13 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
     <div class="split"><span>남은 결제 + 생활비</span><span class="r">915,653원</span></div>
     <div class="tot"><span>합계 (예비금 제외)</span><span>4,500,000원</span></div>
     <div class="tot" style="color:var(--muted);font-weight:600"><span>예비금 포함</span><span>4,700,000원</span></div>
+    <div class="who">
+      <div class="whoh">누가 얼마 냈나요</div>
+      <div class="whor"><span>나</span><span class="bar"><i style="width:42.55%"></i></span><span class="r">2,000,000원<small>42.6%</small></span></div>
+      <div class="whor"><span>동생</span><span class="bar"><i style="width:42.55%"></i></span><span class="r">2,000,000원<small>42.6%</small></span></div>
+      <div class="whor"><span>엄마</span><span class="bar"><i style="width:14.89%"></i></span><span class="r">700,000원<small>14.9%</small></span></div>
+      <p class="note" style="margin:4px 0 0">셋이 낸 470만 원이 예비금을 포함한 전체 예산입니다.</p>
+    </div>
     <details>
       <summary>사전 결제 완료된 항목 보기</summary>
       <div class="split"><span>항공편 3인 (중국동방항공)</span><span class="r">2,940,000원</span></div>
@@ -561,6 +586,13 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
 <section id="talk">
   <h2>현지 회화</h2>
   <p class="lead">이집트는 이집트식 아랍어, 상하이는 중국어(표준어)입니다. 막히면 이 화면을 그대로 보여 주세요.</p>
+  <div class="card" id="trCard">
+    <h3>🌐 구글 번역</h3>
+    <div class="trr"><select id="trFrom" aria-label="원래 언어"></select><button type="button" id="trSwap" aria-label="언어 바꾸기">⇄</button><select id="trTo" aria-label="번역할 언어"></select></div>
+    <textarea id="trText" maxlength="1000" placeholder="번역할 말을 적으세요 (예: 화장실이 어디예요?)"></textarea>
+    <div class="trb"><button type="button" class="mbtn" id="trGo">번역하기</button><a id="trCam" href="https://translate.google.com/?op=images" target="_blank" rel="noopener">📷 메뉴판·간판 사진 번역</a></div>
+    <p class="note" style="margin:6px 0 0">휴대폰에 구글 번역 앱이 있으면 앱으로 열립니다. 흥정할 때는 앱의 '대화' 모드가 편합니다. 인터넷이 약할 때를 대비해 앱에서 아랍어·중국어를 미리 내려받아 두세요. 이집트식 아랍어는 따로 없어 표준 아랍어로 번역되니, 회화표의 표현을 함께 쓰세요.</p>
+  </div>
   <div class="card"><h3>🇪🇬 기본</h3><div class="tbl"><table class="phr"><thead><tr><th>현지어</th><th>뜻</th><th>발음</th></tr></thead><tbody><tr><td class="ph1" lang="ar" dir="rtl">السلام عليكم</td><td>안녕하세요</td><td class="pr">앗살라무 알레이쿰</td></tr><tr><td class="ph1" lang="ar" dir="rtl">وعليكم السلام</td><td>(대답) 안녕하세요</td><td class="pr">와알레이쿰 앗살람</td></tr><tr><td class="ph1" lang="ar" dir="rtl">صباح الخير</td><td>좋은 아침이에요</td><td class="pr">사바흐 일케이르</td></tr><tr><td class="ph1" lang="ar" dir="rtl">شكرًا</td><td>고맙습니다</td><td class="pr">슈크란</td></tr><tr><td class="ph1" lang="ar" dir="rtl">العفو</td><td>천만에요</td><td class="pr">알아프우</td></tr><tr><td class="ph1" lang="ar" dir="rtl">أيوه / لأ</td><td>네 / 아니요</td><td class="pr">아이와 / 라</td></tr><tr><td class="ph1" lang="ar" dir="rtl">لو سمحت</td><td>실례합니다 · 저기요</td><td class="pr">라우 사마흐트</td></tr><tr><td class="ph1" lang="ar" dir="rtl">مع السلامة</td><td>안녕히 계세요</td><td class="pr">마앗살라마</td></tr><tr><td class="ph1" lang="ar" dir="rtl">أنا كوري / كورية</td><td>저는 한국 사람이에요 (남 / 여)</td><td class="pr">아나 코리 / 코레야</td></tr><tr><td class="ph1" lang="ar" dir="rtl">مش فاهم</td><td>못 알아듣겠어요</td><td class="pr">미시 파힘</td></tr></tbody></table></div></div>
   <div class="card"><h3>🇪🇬 가게·시장</h3><div class="tbl"><table class="phr"><thead><tr><th>현지어</th><th>뜻</th><th>발음</th></tr></thead><tbody><tr><td class="ph1" lang="ar" dir="rtl">بكام؟</td><td>얼마예요?</td><td class="pr">비캄?</td></tr><tr><td class="ph1" lang="ar" dir="rtl">غالي أوي</td><td>너무 비싸요</td><td class="pr">갈리 아위</td></tr><tr><td class="ph1" lang="ar" dir="rtl">ممكن أقل؟</td><td>좀 깎아 주실 수 있어요?</td><td class="pr">뭄킨 아알?</td></tr><tr><td class="ph1" lang="ar" dir="rtl">لا شكرًا</td><td>괜찮아요, 필요 없어요</td><td class="pr">라 슈크란</td></tr><tr><td class="ph1" lang="ar" dir="rtl">خلاص</td><td>됐어요 · 그만</td><td class="pr">할라스</td></tr><tr><td class="ph1" lang="ar" dir="rtl">ده إيه؟</td><td>이게 뭐예요?</td><td class="pr">다 에?</td></tr><tr><td class="ph1" lang="ar" dir="rtl">ممكن أصوّر؟</td><td>사진 찍어도 돼요?</td><td class="pr">뭄킨 아사와르?</td></tr></tbody></table></div></div>
   <div class="card"><h3>🇪🇬 식당</h3><div class="tbl"><table class="phr"><thead><tr><th>현지어</th><th>뜻</th><th>발음</th></tr></thead><tbody><tr><td class="ph1" lang="ar" dir="rtl">الحساب لو سمحت</td><td>계산서 주세요</td><td class="pr">일히삽 라우 사마흐트</td></tr><tr><td class="ph1" lang="ar" dir="rtl">مية</td><td>물</td><td class="pr">마야</td></tr><tr><td class="ph1" lang="ar" dir="rtl">من غير شطة</td><td>맵지 않게 해 주세요</td><td class="pr">민 게이르 샤타</td></tr><tr><td class="ph1" lang="ar" dir="rtl">لذيذ</td><td>맛있어요</td><td class="pr">라지즈</td></tr><tr><td class="ph1" lang="ar" dir="rtl">فين الحمام؟</td><td>화장실 어디예요?</td><td class="pr">페인 일함맘?</td></tr></tbody></table></div></div>
@@ -644,30 +676,79 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   var TILE={cash:{tot:330,life:262.06,items:{'pay-h20':16.56,'pay-h22':15.30,'pay-hrg':36.08}},egp:{tot:11315,life:8357,items:{'pay-sim':558,'pay-saq':2400}}};
   function f2(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
   function f0(n){return Math.round(n).toLocaleString('en-US')}
+  var PDEF={'pay-visa':[108,'달러'],'pay-sim':[558,'파운드'],'pay-h20':[16.56,'달러'],'pay-saq':[2400,'파운드'],'pay-h22':[15.30,'달러'],'pay-hrg':[36.08,'달러']};
+  function pAmt(k){var v=parseFloat(store.get('pa-'+k));return v>0?v:PDEF[k][0]}
+  function pFmt(k,n){n=n==null?pAmt(k):n;return PDEF[k][1]==='달러'?f2(n).replace(/\.00$/,'')+'달러':f0(n)+'파운드'}
+  function pAt(k){return +store.get('pt-'+k)||0}
   var REQ={Cash:[['pay-h20','12/20 숙소',16.56],['pay-h22','12/22 숙소',15.30],['pay-hrg','후르가다 현지 결제',36.08]],Egp:[['pay-sim','유심',558],['pay-saq','사카라·다슈르',2400]],Card:[['pay-visa','도착비자 3인',108]]};
   var SP=[];
+  function spLinks(){try{return JSON.parse(store.get('spit')||'{}')}catch(e){return {}}}
+  function spLink(id,it){var m=spLinks();if(it)m[id]=it;else delete m[id];store.set('spit',JSON.stringify(m))}
   function spent(c){return SP.reduce(function(a,x){return a+(x.cur===c?+x.amt||0:0)},0)}
   function updTiles(){
     var p=function(k){return store.get(k)==='1'};
     [['cash','Cash','달러',f2],['egp','Egp','파운드',f0]].forEach(function(a){
-      var t=TILE[a[0]],paid=0,left=0,sp=spent(a[2]);Object.keys(t.items).forEach(function(k){if(p(k))paid+=t.items[k];else left+=t.items[k]});
-      var rem=t.tot-paid-sp,life=t.life-sp;
+      var t=TILE[a[0]],paid=0,left=0,dl=0,sp=spent(a[2]);Object.keys(t.items).forEach(function(k){var v=pAmt(k);dl+=v-t.items[k];if(p(k))paid+=v;else left+=v});
+      if(a[0]==='egp')dl+=(pAmt('pay-visa')-108)*(parseFloat(document.getElementById('rEGP').value)||46.8);
+      var rem=t.tot-paid-sp-(a[0]==='egp'?(pAmt('pay-visa')-108)*(parseFloat(document.getElementById('rEGP').value)||46.8):0),life=t.life-sp-dl;
       document.getElementById('tv'+a[1]).textContent=a[3](rem).replace(/\.00$/,'')+a[2];
       document.getElementById('tw'+a[1]).textContent=(left?'필수 남음 '+a[3](left):'필수 다 냄 ✓')+' · 생활비 남음 '+a[3](life);
       document.getElementById('sl'+a[1]).textContent=a[3](life)+a[2];
     });
     var v=p('pay-visa');
-    document.getElementById('tvCard').textContent=v?'0달러':'108달러';
+    document.getElementById('tvCard').textContent=v?'0달러':pFmt('pay-visa');
     document.getElementById('twCard').textContent=v?'도착비자 냄 ✓':'330달러와 별도';
     var sw=spent('원');
     document.getElementById('tvRes').textContent=(200000-sw).toLocaleString('ko-KR')+'원';
     document.getElementById('twRes').textContent=sw?'예비금에서 '+sw.toLocaleString('ko-KR')+'원 씀':'안 쓰면 그대로';
     Object.keys(REQ).forEach(function(id){var ul=document.getElementById('rq'+id);ul.textContent='';
-      REQ[id].forEach(function(r){var li=document.createElement('li');li.textContent=r[1]+' '+(id==='Egp'?f0(r[2]):f2(r[2]).replace(/\.00$/,''));if(p(r[0]))li.className='done';ul.appendChild(li)})});
+      REQ[id].forEach(function(r){var li=document.createElement('li');li.textContent=r[1]+' '+(id==='Egp'?f0(pAmt(r[0])):f2(pAmt(r[0])).replace(/\.00$/,''));if(p(r[0]))li.className='done';ul.appendChild(li)})});
+    document.querySelectorAll('.chk input[data-k]').forEach(function(c){var k=c.dataset.k;if(!PDEF[k])return;var a=c.closest('.chk').querySelector('.amt .av');if(a)a.textContent=PDEF[k][1]==='달러'?f2(pAmt(k))+'달러':pFmt(k)});
+    document.querySelectorAll('[data-pay]').forEach(function(pl){var k=pl.dataset.pay;if(!PDEF[k])return;if(!pl.dataset.o){var cl=pl.cloneNode(true);cl.querySelectorAll('.krw').forEach(function(z){z.remove()});pl.dataset.o=cl.textContent}var d=pFmt(k,PDEF[k][0]),d2=PDEF[k][1]==='달러'?f2(PDEF[k][0])+'달러':d;var o=pl.dataset.o;pl.textContent=o.indexOf(d2)>=0?o.replace(d2,pFmt(k)):o.replace(d,pFmt(k))});
     if(typeof addKrw==='function'&&document.getElementById('rUSD')) addKrw();
+    if(spList) renderLedger();
   }
-  function setPaid(k,on){
-    store.set(k,on?'1':'0');
+  /* ---- 날짜·도시별로 쓴 돈 ---- */
+  var LG_DAY={'2026-12-19':'인천·상하이','2026-12-20':'카이로·기자','2026-12-21':'카이로·기자','2026-12-22':'룩소르','2026-12-23':'룩소르 → 후르가다','2026-12-24':'후르가다','2026-12-25':'카이로','2026-12-26':'카이로','2026-12-27':'상하이·인천'};
+  var LG_PRE=[['all','항공편 3인 (중국동방항공)',2940000,'','12/19 인천 출발 · 12/27 인천 도착'],['all','여행자보험 3인',13000,'',''],
+    ['2026-12-20','기자 피라미드 입장',55000,'기자',''],['2026-12-21','이집트 대박물관 (GEM)',131000,'기자',''],['2026-12-21','고버스 3구간',170000,'카이로','카이로→룩소르 · 룩소르→후르가다 · 후르가다→카이로'],
+    ['2026-12-22','룩소르 관광지 3곳',154560,'룩소르','5,370파운드'],['2026-12-23','숙소 (후르가다)',38711,'후르가다',''],['2026-12-24','후르가다 투어 선결제',30246,'후르가다',''],
+    ['2026-12-24','숙소 (카이로 임시숙소)',25803,'카이로','12/25 새벽 고버스 도착'],['2026-12-25','숙소 (카이로)',26027,'카이로','']];
+  var LG_REQ=[['pay-visa','2026-12-20','도착비자 3인',108,'달러','카이로','공항 · 카드'],['pay-sim','2026-12-20','유심',558,'파운드','카이로','공항'],['pay-h20','2026-12-20','기자 숙소',16.56,'달러','기자','현금'],
+    ['pay-saq','2026-12-21','사카라·다슈르 입장료',2400,'파운드','사카라·다슈르','카드'],['pay-h22','2026-12-22','룩소르 숙소',15.30,'달러','룩소르','현금'],['pay-hrg','2026-12-24','후르가다 투어 현장 결제',36.08,'달러','후르가다','현금']];
+  var WD=['일','월','화','수','목','금','토'];
+  function won(n){return '약 '+Math.round(n).toLocaleString('ko-KR')+'원'}
+  function lgCity(c){c=(c||'').replace(/\s*→.*/,'');return /기자/.test(c)?'카이로·기자':/카이로|사카라|다슈르/.test(c)?'카이로·기자':/룩소르/.test(c)?'룩소르':/후르가다/.test(c)?'후르가다':/상하이|인천/.test(c)?'인천·상하이':c||'기타'}
+  function renderLedger(){
+    var box=document.getElementById('lgDays'),cb=document.getElementById('lgCity');if(!box||typeof rateOf!=='function')return;
+    var rows=[],paid=function(k){return store.get(k)==='1'},T0=new Date(2026,11,19).getTime();
+    LG_PRE.forEach(function(p,i){rows.push({g:'pre',tg:'pre',tl:'미리 냄',name:p[1],sub:[p[3],p[4]].filter(Boolean).join(' · '),amt:Math.round(p[2]).toLocaleString('ko-KR')+'원',krw:p[2],city:p[3],t:i})});
+    LG_REQ.forEach(function(r){var k=r[0],cur=r[4],n=pAmt(k),o={tg:'req',name:r[2],amt:fmtAmt({amt:n,cur:cur}),krw:n*rateOf(cur),native:true};
+      if(!paid(k)){o.g='due';o.due=true;o.tl='낼 예정';o.sub=[r[1].slice(5).replace('-','/'),r[5],r[6]].join(' · ');o.city=r[5];o.t=+r[1].replace(/-/g,'');rows.push(o);return}
+      var t=pAt(k)||new Date(+r[1].slice(0,4),+r[1].slice(5,7)-1,+r[1].slice(8,10),12).getTime(),st=stampOf(t);o.t=t;o.tl='낸 돈 ✓';
+      o.city=t<T0?r[5]:(cityAt(t)||r[5]);o.g=t<T0?'pre':st.slice(0,10);o.sub=[pAt(k)?st.slice(5,10).replace('-','/')+' '+st.slice(11)+' 체크':'',o.city,r[6]].filter(Boolean).join(' · ');rows.push(o)});
+    SP.forEach(function(x){var st=stampOf(x.t),c=cityAt(x.t)||x.where||'';rows.push({g:x.t<T0?'pre':st.slice(0,10),tg:'sp',tl:'생활비',name:x.what,sub:[st.slice(11),x.where&&x.where!==c?x.where:c].filter(Boolean).join(' · '),amt:fmtAmt(x),krw:+x.krw||0,native:x.cur!=='원',city:c,t:x.t,x:x})});
+    var by={},ct={},tot=0;rows.forEach(function(r){(by[r.g]=by[r.g]||[]).push(r);if(!r.due){tot+=r.krw;var k=lgCity(r.city);if(r.city){ct[k]=(ct[k]||0)+r.krw}}});
+    cb.textContent='';
+    var all=document.createElement('span');all.innerHTML='지금까지 <b></b>';all.querySelector('b').textContent=won(tot);cb.appendChild(all);
+    var CO=['인천·상하이','카이로·기자','룩소르','후르가다'];CO.concat(Object.keys(ct).filter(function(k){return CO.indexOf(k)<0})).forEach(function(k){if(!ct[k])return;var sp=document.createElement('span');sp.textContent=k;var b=document.createElement('b');b.textContent=won(ct[k]);sp.appendChild(b);cb.appendChild(sp)});
+    box.textContent='';
+    Object.keys(by).sort(function(a,b){var o=function(g){return g==='pre'?'0':g==='due'?'9':g};return o(a)<o(b)?-1:1}).forEach(function(d){
+      var list=by[d].sort(function(a,b){return (a.tg==='pre'?0:1)-(b.tg==='pre'?0:1)||a.t-b.t}),sum=list.reduce(function(a,r){return a+(r.due?0:r.krw)},0);
+      var wrap=document.createElement('div');wrap.className='lgd';
+      var h=document.createElement('div');h.className='lgh';var l=document.createElement('span');
+      if(d==='pre')l.textContent='출발 전에 낸 돈';else if(d==='due')l.textContent='아직 안 낸 필수 경비';else{var p=d.split('-'),dt=new Date(+p[0],p[1]-1,+p[2]);l.textContent=(+p[1])+'/'+(+p[2])+'('+WD[dt.getDay()]+') ';var sm=document.createElement('small');sm.textContent=LG_DAY[d]||'';l.appendChild(sm)}
+      var r=document.createElement('span');r.textContent=d==='due'?'합계에서 뺌':won(sum);h.appendChild(l);h.appendChild(r);wrap.appendChild(h);
+      list.forEach(function(x){var row=document.createElement('div');row.className='lgr'+(x.due?' due':'')+(x.x?' click':'');
+        var tg=document.createElement('span');tg.className='tg '+x.tg;tg.textContent=x.tl;
+        var n=document.createElement('span');n.textContent=x.name;if(x.sub){var s2=document.createElement('small');s2.textContent='📍 '+x.sub;n.appendChild(s2)}
+        var a=document.createElement('span');a.className='a';a.textContent=x.amt;if(x.native){var k=document.createElement('small');k.textContent=won(x.krw);a.appendChild(k)}
+        if(x.x){row.title='눌러서 고치기';row.addEventListener('click',function(){startEdit(x.x)})}
+        row.appendChild(tg);row.appendChild(n);row.appendChild(a);wrap.appendChild(row)});
+      box.appendChild(wrap)});
+  }
+  function setPaid(k,on,t){
+    store.set(k,on?'1':'0');if(on){if(t)store.set('pt-'+k,String(t));else if(!pAt(k))store.set('pt-'+k,String(Date.now()))}else store.set('pt-'+k,'');
     document.querySelectorAll('.chk input[data-k="'+k+'"]').forEach(function(c){c.checked=on});
     document.querySelectorAll('[data-pay="'+k+'"]').forEach(function(p){p.classList.toggle('ok',on);p.classList.toggle('due',!on);p.classList.toggle('paid',on)});
     updTiles();
@@ -678,6 +759,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     syncNote.textContent=m; if(spNote) spNote.textContent=m;
   }
   /* 보내지 못한 변경은 큐에 쌓았다가 다시 보냄 */
+  function pendAmt(k){return queue().some(function(q){return q.action==='amt'&&q.k===k})}
   function queue(){try{return JSON.parse(store.get('queue')||'[]')}catch(e){return []}}
   function setQueue(q){store.set('queue',JSON.stringify(q))}
   function send(body){
@@ -701,8 +783,9 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   }
   function applyState(s){
     online=true;lastSync=Date.now();
-    Object.keys(s.pay||{}).forEach(function(k){setPaid(k,!!s.pay[k])});
-    SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw,where:x.where||'',it:x.it||''}});
+    Object.keys(s.amt||{}).forEach(function(k){if(PDEF[k]&&+s.amt[k]>0&&!pendAmt(k))store.set('pa-'+k,String(+s.amt[k]))});
+    Object.keys(s.pay||{}).forEach(function(k){setPaid(k,!!s.pay[k],s.paidAt&&+s.paidAt[k]||0)});
+    var LK=spLinks();SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw,where:x.where||'',it:x.it||LK[x.id]||''}});
     if(s.rates&&window.setLiveRate) setLiveRate(s.rates.krw,s.rates.egp,'구글 금융 · '+pad(new Date().getHours())+':'+pad(new Date().getMinutes())+' 확인, 1분마다 갱신');
     store.set('spend',JSON.stringify(SP));
     if(typeof renderSp==='function'&&spList) renderSp();
@@ -819,9 +902,22 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     });
   });
   document.querySelectorAll('.day').forEach(function(a){renderDay(a.dataset.date)});renderNow();
+  document.querySelectorAll('.chk input[data-k]').forEach(function(c){
+    var k=c.dataset.k,lab=c.closest('.chk'),am=lab.querySelector('.amt');if(!PDEF[k]||!am)return;
+    var v=document.createElement('span');v.className='av';v.textContent=am.textContent;am.textContent='';am.appendChild(v);
+    var e=document.createElement('button');e.type='button';e.className='aed';e.textContent='✎';e.setAttribute('aria-label','금액 고치기');am.appendChild(e);
+    e.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
+      if(lab.nextElementSibling&&lab.nextElementSibling.classList.contains('aedf'))return;
+      var f=document.createElement('div');f.className='aedf';
+      f.innerHTML='<input type="number" inputmode="decimal" step="any" min="0.01"><span></span><button type="button" class="ok">저장</button><button type="button" class="no">취소</button>';
+      var inp=f.querySelector('input');inp.value=pAmt(k);f.querySelector('span').textContent=PDEF[k][1];lab.after(f);inp.focus();inp.select();
+      f.querySelector('.no').onclick=function(){f.remove()};
+      f.querySelector('.ok').onclick=function(){var n=parseFloat(inp.value);if(!(n>0)){inp.focus();return}n=Math.round(n*100)/100;store.set('pa-'+k,String(n));f.remove();updTiles();send({action:'amt',k:k,amt:n})};
+    });
+  });
   document.querySelectorAll('.chk input').forEach(function(c){
     if(store.get(c.dataset.k)==='1') setPaid(c.dataset.k,true);
-    c.addEventListener('change',function(){var k=c.dataset.k,on=c.checked;setPaid(k,on);send({action:'pay',k:k,paid:on})});
+    c.addEventListener('change',function(){var k=c.dataset.k,on=c.checked;if(on)store.set('pt-'+k,String(Date.now()));setPaid(k,on);send({action:'pay',k:k,paid:on,t:on?pAt(k):0})});
   });
 
   /* ---- 생활비 기록: 사이트(가족 공유) + 경비 시트 A41부터 ---- */
@@ -848,6 +944,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     updTiles();
   }
   function addSp(x){
+    if(x.it)spLink(x.id,x.it);
     SP.push(x);renderSp();store.set('spend',JSON.stringify(SP));
     send({action:'save',item:x});
   }
@@ -859,13 +956,13 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   }
 
   /* ---- 일정별 생활비: 일정에서 바로 기록, 일정 아래에 쓴 돈 표시 ---- */
-  function itAll(){var all=[];document.querySelectorAll('.day').forEach(function(dy){dy.querySelectorAll('ol.tl>li[data-id]').forEach(function(li){all.push({li:li,date:dy.dataset.date,m:mins(li)})})});return all}
+  function itAll(){var all=[];document.querySelectorAll('.day').forEach(function(dy){var pv=-1,add=0;dy.querySelectorAll('ol.tl>li[data-id]').forEach(function(li){var m=mins(li);if(m!==null){if(pv>=0&&m+add<pv-360)add+=1440;m+=add;pv=m}all.push({li:li,date:dy.dataset.date,m:m})})});return all}
   function stampOf(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
   function matchSp(all){
     var by={},res={};all.forEach(function(a){by[a.li.dataset.id]=a});
     SP.forEach(function(x){
       var tg=x.it&&by[x.it]?by[x.it]:null;
-      if(!tg){var st=stampOf(x.t),dd=st.slice(0,10);all.forEach(function(a){if(a.date!==dd||a.m===null)return;if(a.date+' '+pad(Math.floor(a.m/60))+':'+pad(a.m%60)<=st)tg=a})}
+      if(!tg){var st=stampOf(x.t),dd=st.slice(0,10),sm=+st.slice(11,13)*60+ +st.slice(14,16);all.forEach(function(a){if(a.date!==dd||a.m===null)return;if(a.m<=sm)tg=a})}
       if(tg)res[x.id]=tg;
     });return res;
   }
@@ -896,7 +993,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     f.querySelector('.ok').onclick=function(){
       var what=f.querySelector('.iw').value.trim(),amt=parseFloat(f.querySelector('.ia').value),cur=f.querySelector('.ic').value;
       if(!what){f.querySelector('.iw').focus();return} if(!(amt>0)){f.querySelector('.ia').focus();return}
-      var now=Date.now(),t=stampOf(now).slice(0,10)===a.date?now:(function(){var p=a.date.split('-'),m=a.m===null?720:a.m;return new Date(+p[0],p[1]-1,+p[2],Math.floor(m/60),m%60).getTime()})();
+      var now=Date.now(),t=stampOf(now).slice(0,10)===a.date?now:(function(){var p=a.date.split('-'),m=a.m===null?720:a.m;return new Date(+p[0],p[1]-1,+p[2],0,m).getTime()})();
       f.remove();addSp({id:'s'+now+Math.floor(Math.random()*1000),t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur),where:cityAt(t),it:a.li.dataset.id});
     };
   }
@@ -959,6 +1056,20 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     addSp({id:'s'+Date.now()+Math.floor(Math.random()*1000),t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur),where:where});
     document.getElementById('spWhat').value='';document.getElementById('spAmt').value='';whenDirty=false;nowWhen();document.getElementById('spWhat').focus();
   });
+  /* ---- 구글 번역 ---- */
+  (function(){
+    var L=[['ko','한국어'],['ar','아랍어'],['zh-CN','중국어'],['en','영어']],fr=document.getElementById('trFrom'),to=document.getElementById('trTo'),tx=document.getElementById('trText');
+    if(!fr)return;
+    L.forEach(function(l){[fr,to].forEach(function(s){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];s.appendChild(o)})});
+    fr.value=store.get('trF')||'ko';to.value=store.get('trT')||'ar';
+    function keep(){store.set('trF',fr.value);store.set('trT',to.value);document.getElementById('trCam').href='https://translate.google.com/?op=images&sl=auto&tl='+(to.value==='ko'?'ko':'ko')}
+    fr.onchange=to.onchange=keep;keep();
+    document.getElementById('trSwap').onclick=function(){var a=fr.value;fr.value=to.value;to.value=a;keep()};
+    document.getElementById('trGo').onclick=function(){
+      var t=tx.value.trim();if(!t){tx.focus();return}
+      window.open('https://translate.google.com/?sl='+encodeURIComponent(fr.value)+'&tl='+encodeURIComponent(to.value)+'&text='+encodeURIComponent(t)+'&op=translate','_blank','noopener');
+    };
+  })();
   SP=loadLocal();
   renderSp();note();pull();
   setInterval(pull,60000);
