@@ -241,6 +241,11 @@ ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
 .wear{font-size:12.5px;color:var(--ink);margin-top:3px;line-height:1.5}
 .wx.live small{color:var(--ok,#1a7f37)}
 .spwr{display:flex;gap:6px}.spwr input{flex:1;min-width:0}.spwr button{flex:0 0 auto;width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);font-size:18px}
+body.m-day #mapall{display:none}
+body.m-all .day details.dmap[id^="map-d"]{display:none}
+.gmap{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--line)}
+.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dmap.g .mapbox svg{display:none}
 .wxrow{display:grid;grid-template-columns:24px 1fr auto;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .wxrow small{grid-column:2/4;color:var(--muted);font-size:12px}
 .wxrow small.now{color:var(--ok,#1a7f37);font-weight:600}
@@ -530,7 +535,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     if(ci>=0&&ci<all.length-1){tag(all[ci].li,'cur-item','지금');tag(all[ci+1].li,'next-item','다음');}
   }
   function mode(m){
-    sched.classList.toggle('oneday',m==='day');
+    sched.classList.toggle('oneday',m==='day');document.body.classList.toggle('m-day',m==='day');document.body.classList.toggle('m-all',m!=='day');
     vAll.setAttribute('aria-pressed',m==='all');vDay.setAttribute('aria-pressed',m==='day');
     store.set('view',m);pick(sel);
   }
@@ -542,7 +547,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     if(sched.classList.contains('oneday')){e.preventDefault();pick(id);}
   })});
   var saved=store.get('view');
-  if(saved==='all') mode('all'); else if(saved==='day'||saved==='now'||day) mode('day');
+  if(saved==='all') mode('all'); else if(saved==='day'||saved==='now'||day) mode('day'); else mode('all');
   /* ---- 꼭 내야 하는 돈: 이 사이트(가족 공유) + 경비 시트 연동 ---- */
   var API='https://script.google.com/macros/s/AKfycbz71ueHbL1E1SQhW2g0Lir2In_wv9LLb5VKuc67bOK77A98WOj_brfeT4MPjEs7N8bX/exec'; /* 구글 시트 연결 주소 (Apps Script 웹 앱) */
   var KEY='eg26-7c59005fc4c1';
@@ -713,6 +718,22 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
   window.addEventListener('online',pull);
 
+
+
+  /* ---- 지도: 구글 지도 경로를 펼칠 때 불러옴 (인터넷 없으면 그림 지도 유지) ---- */
+  document.querySelectorAll('details.dmap').forEach(function(d){
+    var a=d.querySelector('a[href*="google.com/maps/dir"]'),box=d.querySelector('.mapbox');
+    if(!a||!box) return;
+    function load(){
+      if(d.dataset.g||!navigator.onLine||!d.open) return; d.dataset.g='1';
+      var u=new URL(a.href),o=u.searchParams.get('origin'),de=u.searchParams.get('destination'),w=(u.searchParams.get('waypoints')||'').split('|').filter(Boolean);
+      var daddr=w.concat([de]).map(encodeURIComponent).join('+to:');
+      var f=document.createElement('iframe');f.loading='lazy';f.title='구글 지도';f.referrerPolicy='no-referrer-when-downgrade';
+      f.src='https://maps.google.com/maps?saddr='+encodeURIComponent(o)+'&daddr='+daddr+'&hl=ko&output=embed';
+      var g=document.createElement('div');g.className='gmap';g.appendChild(f);box.insertBefore(g,box.firstChild);d.classList.add('g');
+    }
+    d.addEventListener('toggle',load);load();
+  });
 
   /* ---- 실시간 예보 (Open-Meteo, 출발 16일 전부터 나옴) ---- */
   (function(){
