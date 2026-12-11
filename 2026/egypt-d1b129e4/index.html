@@ -117,8 +117,37 @@ ol.tl li.next-item .ntag{background:#fff;color:#15803d;border:1px solid #86efac}
 .days a.sel{outline:2px solid var(--lapis);outline-offset:-2px}
 #schedule.oneday .day:not(.show){display:none}
 </style>
+<style>
+.edbar{display:flex;justify-content:flex-end;padding:0 16px 12px}
+.edbtn{font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--lapis);cursor:pointer}
+.day.editing .edbtn{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+.edc{display:none;gap:4px;margin-top:6px}
+.day.editing .edc{display:flex}
+.edc button,.edadd,.edf button{font:inherit;font-size:13px;min-width:38px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+.edc button.del.sure{background:#b42318;color:#fff;border-color:#b42318}
+.edadd{display:none;width:calc(100% - 32px);margin:0 16px 12px;font-weight:700;color:var(--lapis)}
+.day.editing .edadd{display:block}
+.edf{display:grid;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.edf input{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.edf .r{display:flex;gap:6px}.edf .r button{flex:1}.edf .r button.ok{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+.day.editing ol.tl li .ph,.day.editing ol.tl li .note,.day.editing ol.tl li .cost{display:none}
+#itNote:empty{display:none}
+.spx{display:grid;gap:3px;margin-top:6px}
+.spx .sx{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;background:#fff4e5;color:#7a3e00;border-radius:7px;padding:4px 8px;cursor:pointer}
+.spx .sx b{white-space:nowrap}
+.spadd{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;padding:4px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.day.editing .spx,.day.editing .spadd,.day.editing .spi{display:none}
+.spi{display:grid;gap:6px;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.spi input,.spi select{font:inherit;font-size:15px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);min-width:0;width:100%}
+.spi .r{display:flex;gap:6px}.spi .r>*{flex:1}
+.spi button{font:inherit;font-size:13px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}.spi button.ok{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+.daysp{padding:0 16px 10px;font-size:12.5px;color:#7a3e00}
+.daysp:empty{display:none}
+
+</style>
 <section id="schedule">
   <h2>날짜별 일정</h2>
+  <p class="note" id="itNote" role="status"></p>
   <p class="lead">오늘 날짜는 금색, 지금 할 일은 초록색으로 표시됩니다. <span class="pill ok">완료</span>는 이미 결제한 것, <span class="pill due">현지 결제</span>는 그날 내야 하는 돈입니다.</p>
   <div class="seg" role="group" aria-label="보기 방식"><button type="button" id="vDay" aria-pressed="false">그날 일정만</button><button type="button" id="vAll" aria-pressed="true">전체 보기</button></div>
   <details class="dmap wxall" open><summary>🌤️ 여행 기간 날씨 · <span id="wxSrc">12월 평년 기준</span></summary><div class="dmapin">
@@ -358,13 +387,6 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
   <h2>경비</h2>
   <p class="lead">경비 시트 기준(12월 11일). 환율 1달러 1,347원, 1달러 46.8파운드로 계산했습니다.</p>
 
-  <div class="tiles num">
-    <div class="tile cash"><div class="k">달러 현금 · 남은 돈</div><div class="v" id="tvCash">330달러</div><div class="w" id="twCash">필수 67.94 · 생활비 262.06</div><ul class="req" id="rqCash"></ul></div>
-    <div class="tile card2"><div class="k">카드 (도착비자) · 낼 돈</div><div class="v" id="tvCard">108달러</div><div class="w" id="twCard">330달러와 별도</div><ul class="req" id="rqCard"></ul></div>
-    <div class="tile egp"><div class="k">트래블월렛 파운드 · 남은 돈</div><div class="v" id="tvEgp">11,315파운드</div><div class="w" id="twEgp">필수 2,958 · 생활비 8,357</div><ul class="req" id="rqEgp"></ul></div>
-    <div class="tile res"><div class="k">예비금 (카드) · 남은 돈</div><div class="v" id="tvRes">200,000원</div><div class="w" id="twRes">안 쓰면 그대로</div></div>
-  </div>
-
   <div class="card num" id="spendCard">
     <h3>생활비 쓴 돈 기록</h3>
     <div class="split"><span>달러 현금 생활비 남음<small>식비·교통·팁, 현지에서 파운드로 환전</small></span><span class="r" id="slCash">262.06달러</span></div>
@@ -382,6 +404,14 @@ summary{cursor:pointer;padding:10px 0 4px;font-weight:600;color:var(--lapis)}
     <p class="note" id="spNote">기록은 이 휴대폰에만 저장됩니다.</p>
     <ol class="splist" id="spList"></ol>
   </div>
+
+  <div class="tiles num">
+    <div class="tile cash"><div class="k">달러 현금 · 남은 돈</div><div class="v" id="tvCash">330달러</div><div class="w" id="twCash">필수 67.94 · 생활비 262.06</div><ul class="req" id="rqCash"></ul></div>
+    <div class="tile card2"><div class="k">카드 (도착비자) · 낼 돈</div><div class="v" id="tvCard">108달러</div><div class="w" id="twCard">330달러와 별도</div><ul class="req" id="rqCard"></ul></div>
+    <div class="tile egp"><div class="k">트래블월렛 파운드 · 남은 돈</div><div class="v" id="tvEgp">11,315파운드</div><div class="w" id="twEgp">필수 2,958 · 생활비 8,357</div><ul class="req" id="rqEgp"></ul></div>
+    <div class="tile res"><div class="k">예비금 (카드) · 남은 돈</div><div class="v" id="tvRes">200,000원</div><div class="w" id="twRes">안 쓰면 그대로</div></div>
+  </div>
+
 
   <div class="card">
     <h3>꼭 내야 하는 돈</h3>
@@ -659,18 +689,130 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   }
   function pull(){
     if(!API) {note();return}
+    flushI();
     if(queue().length){flush();return}
     fetch(API+'?action=state').then(function(r){return r.json()}).then(function(s){if(s&&s.ok&&!queue().length)applyState(s)}).catch(function(){online=false;note()});
   }
   function applyState(s){
     online=true;lastSync=Date.now();
     Object.keys(s.pay||{}).forEach(function(k){setPaid(k,!!s.pay[k])});
-    SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw,where:x.where||''}});
+    SP=(s.spend||[]).map(function(x){return {id:x.id,t:x.t,what:x.what,amt:x.amt,cur:x.cur,krw:x.krw,where:x.where||'',it:x.it||''}});
     if(s.rates&&window.setLiveRate) setLiveRate(s.rates.krw,s.rates.egp,'구글 금융 · '+pad(new Date().getHours())+':'+pad(new Date().getMinutes())+' 확인, 1분마다 갱신');
     store.set('spend',JSON.stringify(SP));
     if(typeof renderSp==='function'&&spList) renderSp();
+    if(s.itin) applyItin(s.itin);
     note();
   }
+
+  /* ---- 일정 편집: 사이트에서 고치면 시트 '일정' 탭과 구글 문서 '일정 (자동)' 탭에 반영 ---- */
+  var IT={};try{IT=JSON.parse(store.get('itin')||'{}')}catch(e){IT={}}
+  var ORIG={},itNote=document.getElementById('itNote');
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  function oTitle(li){return txt(li.querySelector('.what')).replace(/\s*📍$/,'').trim()}
+  function oMemo(li){return [].map.call(li.querySelectorAll('.meta>span'),txt).join(' · ')}
+  document.querySelectorAll('ol.tl>li[data-id]').forEach(function(li){
+    var w=li.querySelector('.what'),m=li.querySelector('.meta');
+    ORIG[li.dataset.id]={li:li,time:txt(li.querySelector('.t')),title:oTitle(li),memo:oMemo(li),tH:li.querySelector('.t').innerHTML,wH:w?w.innerHTML:'',mH:m?m.innerHTML:null};
+  });
+  function iq(){try{return JSON.parse(store.get('iq')||'[]')}catch(e){return []}}
+  function setIq(q){store.set('iq',JSON.stringify(q))}
+  function domItems(art){return [].map.call(art.querySelectorAll('ol.tl>li'),function(li){var o=ORIG[li.dataset.id];return o?{id:li.dataset.id,time:o.time,title:o.title,memo:o.memo}:null}).filter(Boolean)}
+  function itCur(date){var d=IT[date];if(d)return d.items.map(function(x){return {id:x.id,time:x.time,title:x.title,memo:x.memo}});return domItems(document.querySelector('.day[data-date="'+date+'"]'))}
+  function mkLi(x){
+    var li=document.createElement('li');li.dataset.id=x.id;
+    var t=document.createElement('div');t.className='t num';li.appendChild(t);
+    var b=document.createElement('div'),w=document.createElement('div');w.className='what';b.appendChild(w);li.appendChild(b);return li;
+  }
+  function fill(li,x){
+    var o=ORIG[x.id],t=li.querySelector('.t'),w=li.querySelector('.what'),body=w.parentNode,m=li.querySelector('.meta');
+    if(o&&x.time===o.time)t.innerHTML=o.tH;else t.textContent=x.time;
+    if(o&&x.title===o.title)w.innerHTML=o.wH;else{var a=o&&w.querySelector('a');if(a){a.textContent=x.title+' 📍'}else w.textContent=x.title}
+    if(o&&x.memo===o.memo){if(o.mH===null){if(m)m.remove()}else{if(!m){m=document.createElement('div');m.className='meta';w.after(m)}m.innerHTML=o.mH}}
+    else{if(!x.memo){if(m)m.remove()}else{if(!m){m=document.createElement('div');m.className='meta';w.after(m)}m.textContent='';var sp=document.createElement('span');sp.textContent=x.memo;m.appendChild(sp)}}
+    var c=li.querySelector('.edc');if(!c){c=document.createElement('div');c.className='edc';c.innerHTML='<button type="button" data-a="up" aria-label="위로">↑</button><button type="button" data-a="down" aria-label="아래로">↓</button><button type="button" data-a="edit" aria-label="고치기">✏️</button><button type="button" data-a="del" class="del" aria-label="지우기">🗑</button>';body.appendChild(c)}
+    if(c.parentNode!==body)body.appendChild(c);
+  }
+  function renderDay(date){
+    var art=document.querySelector('.day[data-date="'+date+'"]');if(!art)return;
+    var ol=art.querySelector('ol.tl'),list=IT[date]?IT[date].items:domItems(art);
+    var keep={};[].forEach.call(ol.children,function(li){if(li.dataset&&li.dataset.id)keep[li.dataset.id]=li});
+    ol.textContent='';
+    list.forEach(function(x){var li=(ORIG[x.id]&&ORIG[x.id].li)||keep[x.id]||mkLi(x);fill(li,x);ol.appendChild(li)});
+  }
+  function commit(date,list){
+    var rev=IT[date]?IT[date].rev:0;
+    IT[date]={rev:rev,items:list};store.set('itin',JSON.stringify(IT));
+    renderDay(date);renderNow();if(typeof paintSp==='function')paintSp();
+    var q=iq();q.push({action:'itin',date:date,baseRev:rev,items:list});setIq(q);flushI();
+  }
+  var iflushing=false;
+  function flushI(){
+    if(!API||iflushing)return;var q=iq();if(!q.length)return;iflushing=true;
+    itNote.textContent='일정 저장 중…';
+    fetch(API,{method:'POST',body:JSON.stringify(Object.assign({key:KEY},q[0]))}).then(function(r){return r.json()}).then(function(s){
+      iflushing=false;
+      if(!s||!s.ok){itNote.textContent=s&&s.error==='key'?'시트 연결 키가 맞지 않습니다.':'일정을 저장하지 못했습니다. 잠시 뒤 다시 보냅니다.';return}
+      if(!s.itin){itNote.textContent='고친 일정은 이 휴대폰에 저장했습니다. 시트 연결 스크립트를 업데이트하면 시트·문서로 보내집니다.';return}
+      var d=q[0].date;
+      if(s.conflict===d){
+        setIq(iq().filter(function(b){return b.date!==d}));
+        var sv=s.itin.days[d];if(sv){IT[d]={rev:sv.rev,items:sv.items};store.set('itin',JSON.stringify(IT));renderDay(d);renderNow()}
+        itNote.textContent='다른 사람이 '+d.slice(5).replace('-','/')+' 일정을 먼저 고쳐서 최신 내용으로 바꿨습니다. 필요하면 다시 고쳐 주세요.';
+      }else{
+        var nr=(s.itin.days[d]||{}).rev||0,old=q[0].baseRev,rest=iq().slice(1);
+        rest.forEach(function(b){if(b.date===d&&b.baseRev===old)b.baseRev=nr});setIq(rest);
+        if(IT[d])IT[d].rev=nr;store.set('itin',JSON.stringify(IT));
+        itNote.textContent=s.itin.docErr?'시트에 저장했습니다. 구글 문서 반영은 실패했습니다: '+s.itin.docErr:'';
+      }
+      if(iq().length)flushI();else applyItin(s.itin);
+    }).catch(function(){iflushing=false;itNote.textContent='인터넷이 안 돼서 이 휴대폰에 저장했습니다. 연결되면 자동으로 보냅니다.'});
+  }
+  function applyItin(it){
+    if(!it||!it.days)return;var pend={};iq().forEach(function(b){pend[b.date]=1});
+    Object.keys(it.days).forEach(function(d){if(pend[d])return;var sv=it.days[d];
+      if(!sv.rev&&!sv.items.length)return;
+      var lc=IT[d];if(lc&&lc.rev===sv.rev&&JSON.stringify(lc.items)===JSON.stringify(sv.items))return;
+      IT[d]={rev:sv.rev,items:sv.items};renderDay(d)});
+    store.set('itin',JSON.stringify(IT));renderNow();paintSp();
+  }
+  document.querySelectorAll('.day').forEach(function(art){
+    var date=art.dataset.date,ol=art.querySelector('ol.tl');
+    var add=document.createElement('button');add.type='button';add.className='edadd';add.textContent='+ 일정 추가';
+    var bar=document.createElement('div');bar.className='edbar';bar.innerHTML='<button type="button" class="edbtn">✏️ 일정 고치기</button>';
+    ol.after(add);add.after(bar);
+    var eb=bar.firstChild;
+    eb.addEventListener('click',function(){var on=!art.classList.contains('editing');art.classList.toggle('editing',on);eb.textContent=on?'✓ 다 고쳤어요':'✏️ 일정 고치기';closeForm(art)});
+    function closeForm(a){var f=a.querySelector('.edf');if(f){if(f._li)f._li.hidden=false;f.remove()}}
+    function form(x,after,li){
+      closeForm(art);
+      var f=document.createElement('li');f.className='edf';
+      f.innerHTML='<input class="ft" placeholder="시각 (예: 14:30, 저녁)" maxlength="20"><input class="fw" placeholder="할 일" maxlength="120" required><input class="fm" placeholder="메모 (이동·비용 등, 선택)" maxlength="300"><div class="r"><button type="button" class="ok">저장</button><button type="button" class="no">취소</button></div>';
+      f.querySelector('.ft').value=x?x.time:'';f.querySelector('.fw').value=x?x.title:'';f.querySelector('.fm').value=x?x.memo:'';
+      if(li){li.hidden=true;f._li=li;li.after(f)}else if(after)after.after(f);else ol.appendChild(f);
+      f.querySelector('.fw').focus();
+      f.querySelector('.no').onclick=function(){closeForm(art)};
+      f.querySelector('.ok').onclick=function(){
+        var nx={id:x?x.id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),time:f.querySelector('.ft').value.trim(),title:f.querySelector('.fw').value.trim(),memo:f.querySelector('.fm').value.trim()};
+        if(!nx.title){f.querySelector('.fw').focus();return}
+        var list=itCur(date);
+        if(x){list=list.map(function(y){return y.id===x.id?nx:y})}else{
+          var m=/^(\d{1,2}):(\d{2})/.exec(nx.time),at=list.length;
+          if(m){var v=+m[1]*60+ +m[2];for(var i=0;i<list.length;i++){var mm=/^(\d{1,2}):(\d{2})/.exec(list[i].time);if(mm&&+mm[1]*60+ +mm[2]>v&&!(i===0&&+mm[1]<4&&date!==art.dataset.date)){at=i;break}}}
+          list.splice(at,0,nx)}
+        f._li&&(f._li.hidden=false);f.remove();commit(date,list);
+      };
+    }
+    add.addEventListener('click',function(){form(null,null,null)});
+    ol.addEventListener('click',function(e){
+      var b=e.target.closest('.edc button');if(!b)return;var li=b.closest('li'),id=li.dataset.id,list=itCur(date),i=list.findIndex(function(y){return y.id===id});if(i<0)return;
+      var a=b.dataset.a;
+      if(a==='up'&&i>0){var t=list[i-1];list[i-1]=list[i];list[i]=t;commit(date,list)}
+      else if(a==='down'&&i<list.length-1){var t2=list[i+1];list[i+1]=list[i];list[i]=t2;commit(date,list)}
+      else if(a==='edit')form(list[i],null,li);
+      else if(a==='del'){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='지우기?';setTimeout(function(){b.classList.remove('sure');b.textContent='🗑'},3000);return}list.splice(i,1);commit(date,list)}
+    });
+  });
+  document.querySelectorAll('.day').forEach(function(a){renderDay(a.dataset.date)});renderNow();
   document.querySelectorAll('.chk input').forEach(function(c){
     if(store.get(c.dataset.k)==='1') setPaid(c.dataset.k,true);
     c.addEventListener('change',function(){var k=c.dataset.k,on=c.checked;setPaid(k,on);send({action:'pay',k:k,paid:on})});
@@ -684,10 +826,11 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
   function loadLocal(){try{return JSON.parse(store.get('spend')||'[]')}catch(e){return []}}
   function renderSp(){
     SP.sort(function(a,b){return a.t-b.t});
+    var mt=paintSp();
     spList.textContent='';
     SP.slice().reverse().forEach(function(x){
       var li=document.createElement('li'),w=document.createElement('span'),a=document.createElement('span'),b=document.createElement('button');
-      w.className='sw';w.textContent=x.what;var sm=document.createElement('small');sm.textContent=when(x.t)+(x.where?' · 📍'+x.where:'')+' · '+(x.cur==='달러'?'달러 현금':x.cur==='파운드'?'트래블월렛':'예비금 카드');w.appendChild(sm);
+      w.className='sw';w.textContent=x.what;var sm=document.createElement('small');sm.textContent=when(x.t)+(mt[x.id]?' · 📅 '+itTitle(mt[x.id].li):'')+(x.where?' · 📍'+x.where:'')+' · '+(x.cur==='달러'?'달러 현금':x.cur==='파운드'?'트래블월렛':'예비금 카드');w.appendChild(sm);
       a.className='sa';a.textContent=fmtAmt(x);if(x.cur!=='원'){var k=document.createElement('small');k.textContent='약 '+Math.round(x.krw).toLocaleString('ko-KR')+'원';a.appendChild(k)}
       var ed=document.createElement('button');ed.type='button';ed.textContent='✎';ed.setAttribute('aria-label',x.what+' 기록 수정');
       ed.addEventListener('click',function(){startEdit(x)});
@@ -707,6 +850,49 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     SP=SP.filter(function(x){return x.id!==id});renderSp();
     store.set('spend',JSON.stringify(SP));
     send({action:'del',id:id});
+  }
+
+  /* ---- 일정별 생활비: 일정에서 바로 기록, 일정 아래에 쓴 돈 표시 ---- */
+  function itAll(){var all=[];document.querySelectorAll('.day').forEach(function(dy){dy.querySelectorAll('ol.tl>li[data-id]').forEach(function(li){all.push({li:li,date:dy.dataset.date,m:mins(li)})})});return all}
+  function stampOf(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+  function matchSp(all){
+    var by={},res={};all.forEach(function(a){by[a.li.dataset.id]=a});
+    SP.forEach(function(x){
+      var tg=x.it&&by[x.it]?by[x.it]:null;
+      if(!tg){var st=stampOf(x.t),dd=st.slice(0,10);all.forEach(function(a){if(a.date!==dd||a.m===null)return;if(a.date+' '+pad(Math.floor(a.m/60))+':'+pad(a.m%60)<=st)tg=a})}
+      if(tg)res[x.id]=tg;
+    });return res;
+  }
+  function itTitle(li){var w=li.querySelector('.what');return w?w.textContent.replace(/📍/g,'').replace(/(지금|다음)$/,'').trim():''}
+  function paintSp(){
+    var all=itAll(),mt=matchSp(all),tot={};
+    document.querySelectorAll('ol.tl .spx,ol.tl .spadd,.daysp').forEach(function(n){n.remove()});
+    all.forEach(function(a){
+      var body=a.li.children[1];if(!body)return;
+      var box=document.createElement('div');box.className='spx';body.appendChild(box);
+      if(!a.li.querySelector('.spi')){var ad=document.createElement('button');ad.type='button';ad.className='spadd';ad.textContent='+ 여기서 쓴 돈 기록';ad.addEventListener('click',function(){spInline(a)});body.appendChild(ad)}
+    });
+    SP.slice().sort(function(p,q){return p.t-q.t}).forEach(function(x){var a=mt[x.id];if(!a)return;
+      var r=document.createElement('div');r.className='sx';var w=document.createElement('span');w.textContent='💸 '+x.what;var v=document.createElement('b');v.textContent=fmtAmt(x);r.appendChild(w);r.appendChild(v);
+      r.title='눌러서 고치기';r.addEventListener('click',function(){location.hash='money';startEdit(x)});
+      a.li.querySelector('.spx').appendChild(r);
+      tot[a.date]=(tot[a.date]||0)+(+x.krw||0);
+    });
+    document.querySelectorAll('.day').forEach(function(dy){var k=tot[dy.dataset.date];if(!k)return;var p=document.createElement('div');p.className='daysp num';p.textContent='💸 이 날 쓴 생활비 약 '+Math.round(k).toLocaleString('ko-KR')+'원';var bar=dy.querySelector('.edbar');(bar||dy.querySelector('ol.tl')).before(p)});
+    return mt;
+  }
+  function spInline(a){
+    document.querySelectorAll('.spi').forEach(function(f){f.remove()});
+    var body=a.li.children[1],f=document.createElement('div');f.className='spi';
+    f.innerHTML='<input class="iw" maxlength="60" placeholder="무엇을 샀나요 (예: 점심 코샤리)"><div class="r"><input class="ia" type="number" inputmode="decimal" step="any" min="0.01" placeholder="금액"><select class="ic"><option value="파운드">파운드 (트래블월렛)</option><option value="달러">달러 (현금)</option><option value="원">원 (예비금 카드)</option></select></div><div class="r"><button type="button" class="ok">기록하기</button><button type="button" class="no">취소</button></div>';
+    var sa=body.querySelector('.spadd');if(sa)sa.remove();body.appendChild(f);f.querySelector('.iw').focus();
+    f.querySelector('.no').onclick=function(){f.remove();paintSp()};
+    f.querySelector('.ok').onclick=function(){
+      var what=f.querySelector('.iw').value.trim(),amt=parseFloat(f.querySelector('.ia').value),cur=f.querySelector('.ic').value;
+      if(!what){f.querySelector('.iw').focus();return} if(!(amt>0)){f.querySelector('.ia').focus();return}
+      var now=Date.now(),t=stampOf(now).slice(0,10)===a.date?now:(function(){var p=a.date.split('-'),m=a.m===null?720:a.m;return new Date(+p[0],p[1]-1,+p[2],Math.floor(m/60),m%60).getTime()})();
+      f.remove();addSp({id:'s'+now+Math.floor(Math.random()*1000),t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur),where:cityAt(t),it:a.li.dataset.id});
+    };
   }
   var spWhen=document.getElementById('spWhen'),spSubmit=document.getElementById('spSubmit'),spCancel=document.getElementById('spCancel'),editId=null,whenDirty=false;
   function toLocalInput(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -758,7 +944,8 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
     var what=document.getElementById('spWhat').value.trim(),amt=parseFloat(document.getElementById('spAmt').value),cur=document.getElementById('spCur').value,t=fromLocalInput(spWhen.value),where=spWhere.value.trim();
     if(!what||!(amt>0)) return;
     if(editId){
-      var x={id:editId,t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur),where:where};
+      var old=SP.filter(function(y){return y.id===editId})[0]||{};
+      var x={id:editId,t:t,what:what,amt:amt,cur:cur,krw:amt*rateOf(cur),where:where,it:old.it||''};
       SP=SP.map(function(y){return y.id===editId?x:y});endEdit();renderSp();
       store.set('spend',JSON.stringify(SP));
       send({action:'save',item:x});return;
